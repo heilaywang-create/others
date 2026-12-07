@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 黑五网一复盘综合报告</title>
+<style>
+:root{--g:#0d7849;--good:#16a34a;--warn:#d97706;--bad:#dc2626;--mut:#6b7280;--line:#e5e7eb;--bg:#f4f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1f2937;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.65}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+header{background:var(--g);color:#fff;padding:26px 0 22px}
+header h1{margin:0 0 6px;font-size:26px}
+header .meta{opacity:.92;font-size:13px}
+header .meta span{margin-right:22px}
+.printbtn{position:fixed;top:14px;right:18px;z-index:9;background:#fff;color:var(--g);border:1px solid var(--g);border-radius:6px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.banner{background:linear-gradient(135deg,#0d7849,#34a56f);color:#fff;border-radius:10px;padding:20px 22px;margin:18px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.banner .k{font-size:12px;opacity:.9}
+.banner .v{font-size:27px;font-weight:700;line-height:1.25}
+.banner .s{font-size:12px;opacity:.92}
+.card{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:18px;color:var(--g)}
+.card h2 .no{display:inline-block;background:var(--g);color:#fff;border-radius:4px;padding:0 8px;margin-right:8px;font-size:14px}
+.card h3{margin:16px 0 6px;font-size:15px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.prio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prio div{border-radius:8px;padding:12px 14px;border:1px solid var(--line);border-left-width:5px}
+.prio .p1{border-left-color:var(--bad);background:#fef2f2}.prio .p2{border-left-color:var(--warn);background:#fffbeb}.prio .p3{border-left-color:var(--good);background:#f0fdf4}
+.prio b.t{display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 10px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f0f7f3;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr:nth-child(even) td{background:#fafcfb}
+.good{color:var(--good);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.mut{color:var(--mut)}
+.tag{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;font-weight:600;margin-right:4px;white-space:nowrap}
+.t-ok{background:#dcfce7;color:#166534}.t-part{background:#fef3c7;color:#92400e}.t-bad{background:#fee2e2;color:#991b1b}.t-na{background:#e5e7eb;color:#374151}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.chip{background:#eef6f1;border:1px solid #cfe5d7;color:#0d5e3a;border-radius:20px;padding:1px 10px;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#fcfdfc}
+.box h4{margin:0 0 6px;font-size:13.5px}
+ul{margin:4px 0 6px;padding-left:20px}li{margin:2px 0}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0}
+.bar{display:inline-block;height:9px;background:#d1d5db;border-radius:5px;width:110px;vertical-align:middle;margin-right:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+input[type=checkbox]{width:16px;height:16px}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:24px}
+@media(max-width:900px){.banner,.prio,.two{grid-template-columns:1fr}}
+@media print{.printbtn{display:none}body{background:#fff}.card{break-inside:avoid;border-color:#ccc}.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.tag,.prio div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<button class="printbtn" onclick="window.print()">打印 / 导出 PDF</button>
+<header><div class="wrap">
+<h1>2026 黑五网一复盘综合报告</h1>
+<div class="meta"><span>大促期:2026-11-19 ~ 11-30(12 天),对比 11-07 ~ 11-18</span><span>生成时间:2026-12-07</span><span>来源:8 份复盘(6 份 pptx、2 份 xlsx)</span><span>负责人:8 位,各自负责不同产品/站点</span></div>
+</div></header>
+
+<div class="wrap">
+
+<div class="banner">
+<div><div class="k">销售额环比上升的负责线</div><div class="v">5 / 8</div><div class="s">周银燕、李佩莲、张倩、张媛、蔡启东上升;陈樟辉(美国 Dreamer)-12.85%;庄泽林(意大利)销量下滑;徐钰芳各链接涨跌不一</div></div>
+<div><div class="k">大促期整体 ACoS 范围</div><div class="v">45% ~ 80%</div><div class="s">最低李佩莲 45.18%,最高周银燕 79.89%;您的目标 ACoS 是 25%</div></div>
+<div><div class="k">利润为负或明显下滑的线</div><div class="v">5 条</div><div class="s">张倩 UK 毛利润 -¥73,019;陈樟辉 P1 -¥142,898;李佩莲 -¥8,729;张媛 利润 -56.37%;徐钰芳 4 条链接毛利率≤1.24%</div></div>
+<div><div class="k">11 月目标完成</div><div class="v">62% ~ 114%</div><div class="s">徐钰芳 DE 110.7%(已更正)、张媛 108.08%、陈樟辉 69.71%、李佩莲 61.92%、庄泽林广告销售额 82.60%</div></div>
+</div>
+
+<div class="card">
+<h2>三大优先行动</h2>
+<p class="sub">依据各人数据汇总,详细清单见模块 14。</p>
+<div class="prio">
+<div class="p1"><b class="t">P1 立即:给亏损链接设止损线</b>张倩 UK 5 条链接毛利润全部为负(合计 -¥73,019,毛利率 -52.56%);周银燕 D400DC(欧洲)ACoS 121.72%;徐钰芳 Hornet ACoS 115.94%,意大利 210.54%、法国 251.69%;陈樟辉美国 D400AC ACoS 64.33%。先核实利润口径,再按"累计亏损上限 + ACoS 上限"收缩。</div>
+<div class="p2"><b class="t">P2 本周:12 月 BD 前补齐备用链接和评分</b>陈樟辉 D600 因评分下降且无备用链接,整个大促按差评分参与;张倩 DE 800W 白灰差评集中(12.01 已安排翻新);徐钰芳 102-US 评分 4.0;周银燕 UK/D400 白色待翻新;蔡启东 S700、S800 蓝色翻新。</div>
+<div class="p3"><b class="t">P3 下周:统一复盘口径并补利润栏</b>8 份复盘的币种(¥/€/US$)、对比周期、利润口径不一致;总结里明确写出利润的只有张媛和陈樟辉;另有 9 条数据或表述需要核实(模块 00)。建议下次用同一张模板。</div>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="no">00</span>使用说明、数据来源与需核实数据</h2>
+<p class="sub">只看这一个 HTML。下载后用浏览器打开,可点右上角"打印 / 导出 PDF"。</p>
+<div class="two">
+<div class="box"><h4>怎么读</h4>
+<ul>
+<li>每位负责人一个模块(03–10):先列数据,再列他/她的总结,再逐条核对总结与数据是否一致。</li>
+<li><span class="tag t-ok">数据支持</span>总结与数据一致。<span class="tag t-part">部分支持</span>方向对但有保留。<span class="tag t-bad">需修正</span>与数据不符。<span class="tag t-na">无法核验</span>文件里没有对应数据。</li>
+<li>多数关键数据在截图里,我人工逐项读取并抄录,抄录值与原图一致;但读不到的列未填。</li>
+<li>各人币种和周期不同(¥ / € / US$),<b>不同人的绝对金额不能直接相加或比较</b>,模块 01 只比较比例类指标。</li>
+</ul></div>
+<div class="box"><h4>需核实的数据(影响判断,请相关负责人确认)</h4>
+<ul>
+<li><b>徐钰芳目标表合计漏算 108 DE</b>:合计行销量 7,802 / 目标 6,815,没有包含 108 DE(实际 315、目标 480)。含 108 后实际 8,117 / 目标 7,295 = 111.3%;销售额 ¥1,178,802 / ¥1,064,847 = 110.7%(表内为 113.94%)。Hornet 表的合计行还出现 6524.17%,是公式引用错误。</li>
+<li><b>陈樟辉 D400AC 达成率口径不一致</b>:销量 1,683 ÷ 站内目标 1,500 = 112.2%,但该行"总目标销量"是 2,100(含站外 600),按 2,100 算是 80.1%。销售额达成率(91.78%)用的是总目标。另外文字写"销售额完成率 64.44%",实为销量完成率;销售额完成率是 69.71%。P1 达成率 1259.01% 是负数除负数,无意义。PPT 封面日期写的是 2026/9/01。</li>
+<li><b>周银燕 DE 与 ES 的"所有广告活动"ACoS 环比都是 +9.78%</b>,完全相同,疑似复制粘贴;SB/SD 多个格子是整数 100%,像占位值。文字"acoas 上升了 47.22%"实为 ACoAS <b>数值</b>是 47.22%(环比 +0.88%)。订单环比文字写 1065%,截图是 +1,068.52%。</li>
+<li><b>李佩莲目标表合计行</b>:各行实际销量加总 600、销售额 ¥315,872,合计行写 604、¥319,145,差 4 件、¥3,273;且合计含无目标的 Alien500。</li>
+<li><b>蔡启东 加拿大 Shark800、800W 的 ACoAS 为 16.59、27.82</b>,其他行是 0.15 这种小数,按百分数理解应为 16.59%、27.82%,本报告按此处理。总表"广告订单占比 61.11%"按 923÷1,521 重算为 60.69%,差异很小。分时段表没有标注产品范围。</li>
+<li><b>张倩 UK 800W 小类排名</b>表中为 #5,总结写"稳住 #6"。DE Shark800 同一组 ASIN 出现两行,已按两行合计理解。</li>
+<li><b>徐钰芳 Hornet 广告花费</b>:分站点合计 €3,343.14,汇总行显示"US$3,742.76",币种和金额对不上。徐钰芳 106S-AU 页的截图是 € 表格,没有采用。</li>
+<li><b>庄泽林与周银燕</b>对同一 ASIN B0H14CN6WJ(意大利 400AC)的广告花费不同:¥11,972.77(12 天)与 ¥7,251.50(庄泽林截图未标日期),口径待确认。</li>
+<li><b>张媛的产品线(测温枪、螺丝批)与其他 7 位(喷漆枪)不同</b>,单位是人民币元。我按"独立产品线"处理,未与其他人合并。请确认。</li>
+</ul></div>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="no">01</span>跨负责人对照总览</h2>
+<p class="sub">只列比例类指标。"环比"均为 11-19~11-30 对比 11-07~11-18,个别人按各自 PPT 的口径。</p>
+<table>
+<tr><th>负责人</th><th>范围</th><th class="n">销售额环比</th><th class="n">大促期 ACoS</th><th class="n">TACOS/ACoAS</th><th>利润情况</th><th>一句话结论</th></tr>
+<tr><td>周银燕</td><td>欧洲 Tilswall 全品(D400、UK)</td><td class="n good">+1,085.84%(基数很小)</td><td class="n bad">79.89%</td><td class="n">47.22%</td><td class="mut">未给</td><td>量涨很多,但前 11 条链接里 10 条 ACoS>60%</td></tr>
+<tr><td>庄泽林</td><td>IT / FR / UK(+CA)400AC 广告</td><td class="n bad">意大利销量下滑</td><td class="n bad">69.59%</td><td class="n">47.17%</td><td class="mut">未给</td><td>广告销售额目标完成 82.60%;CPC 上涨、详情页转化走低</td></tr>
+<tr><td>徐钰芳</td><td>DE 为主(106S/101/102/107/108/Hornet)</td><td class="n warn">分化:-39% ~ +380%</td><td class="n warn">26% ~ 41%(DE 链接)</td><td class="n">10.5% ~ 35%</td><td class="warn">101-DE 毛利率 1.24%;107 -5.99%;102-US -15.66%</td><td>DE 主力链接目标完成超 100%,但 101/102 几乎没利润</td></tr>
+<tr><td>李佩莲</td><td>ES / FR(Shark800、800W)</td><td class="n good">+21.6%</td><td class="n warn">45.18%</td><td class="n">24.87%</td><td class="bad">毛利润 -¥8,729(-6.08%)</td><td>Shark800 增效,800W 变差;月目标仅完成 61.92%</td></tr>
+<tr><td>张倩</td><td>UK + DE(喷漆枪)</td><td class="n good">UK +55.19%;DE +140%</td><td class="n bad">UK 58.12%;DE 53.25%</td><td class="n">UK 34.88%;DE 30.56%</td><td class="bad">UK 毛利润 -¥73,019(-52.56%)</td><td>排名拿到了,UK 每条链接都亏</td></tr>
+<tr><td>张媛</td><td>多站点(测温枪、螺丝批,¥)</td><td class="n good">+40.76%</td><td class="n bad">45.22%(+6.44pp)</td><td class="n">18.11%(+5.45pp)</td><td class="bad">利润 -56.37%;利润率 4.02%→2.70%</td><td>目标完成 108.08%,但增收不增利</td></tr>
+<tr><td>蔡启东</td><td>US + CA(Shark600/700/800/800W)</td><td class="n good">+65.21%</td><td class="n bad">51.14%</td><td class="n">29.84%</td><td class="mut">未给</td><td>S600 增长最猛(+398%),也是 ACoS 最高之一(69.74%)</td></tr>
+<tr><td>陈樟辉</td><td>US Dreamer400 / 600</td><td class="n bad">-12.85%</td><td class="n bad">61.93%</td><td class="mut">—</td><td class="bad">P1 -¥142,898(目标 -¥11,350)</td><td>销量持平,客单价降,广告转化 10%→8%;D600 评分下降错过大促</td></tr>
+</table>
+<div class="note">您的目标 ACoS 为 25%。8 条线里只有徐钰芳 106S-DE(26.42%)、张媛意大利(27.28%)、加拿大(10.35%)接近或低于该线,其余全部明显超标。</div>
+</div>
+
+<div class="card">
+<h2><span class="no">02</span>11 月目标达成对照</h2>
+<p class="sub">只有 5 位提供了目标表。时间进度:庄泽林表为第 29/30 天(96.67%),其余为 100%。</p>
+<table>
+<tr><th>负责人 / 产品</th><th class="n">销量目标</th><th class="n">销量实际</th><th class="n">销量完成率</th><th class="n">销售额完成率</th><th>说明</th></tr>
+<tr><td colspan="6"><b>徐钰芳(DE,销售额单位 ¥)</b></td></tr>
+<tr><td>106S DE</td><td class="n">4,165</td><td class="n">4,022</td><td class="n warn">96.57%</td><td class="n good">113.14%</td><td>客单价高于目标</td></tr>
+<tr><td>101 DE</td><td class="n">1,800</td><td class="n">2,878</td><td class="n good">159.89%</td><td class="n good">126.11%</td><td>但毛利率仅 1.24%</td></tr>
+<tr><td>102 DE</td><td class="n">500</td><td class="n">635</td><td class="n good">127.00%</td><td class="n good">133.29%</td><td>毛利率 1.10%</td></tr>
+<tr><td>107 DE</td><td class="n">350</td><td class="n">267</td><td class="n bad">76.29%</td><td class="n bad">60.20%</td><td>毛利率 -5.99%</td></tr>
+<tr><td>108 DE</td><td class="n">480</td><td class="n">315</td><td class="n bad">65.63%</td><td class="n bad">76.53%</td><td>表内合计漏算</td></tr>
+<tr><td><b>合计(已含 108)</b></td><td class="n">7,295</td><td class="n">8,117</td><td class="n good">111.3%</td><td class="n good">110.7%</td><td>表内写 114.48% / 113.94%,为漏算 108 的结果</td></tr>
+<tr><td>Hornet DE</td><td class="n">120</td><td class="n">27</td><td class="n bad">22.50%</td><td class="n bad">23.30%</td><td>远低于目标</td></tr>
+<tr><td colspan="6"><b>陈樟辉(US,销售额单位 ¥)</b></td></tr>
+<tr><td>D400 AC</td><td class="n">2,100</td><td class="n">1,683</td><td class="n warn">80.1%(表内 112.2%)</td><td class="n warn">91.78%</td><td>P1 -¥104,434,目标 +¥15,846</td></tr>
+<tr><td>D400 DC</td><td class="n">500</td><td class="n">278</td><td class="n bad">55.60%</td><td class="n bad">55.93%</td><td>P1 -¥21,799,目标 -¥33,594</td></tr>
+<tr><td>D600</td><td class="n">800(站内 700)</td><td class="n">230</td><td class="n bad">28.75%(表内 32.86%)</td><td class="n bad">35.83%</td><td>P1 -¥16,665,目标 +¥6,398</td></tr>
+<tr><td><b>合计</b></td><td class="n">3,400</td><td class="n">2,191</td><td class="n bad">64.44%</td><td class="n bad">69.71%</td><td>P1 -¥142,898,目标 -¥11,350</td></tr>
+<tr><td colspan="6"><b>李佩莲(ES / FR,销售额单位 ¥)</b></td></tr>
+<tr><td>800W 西班牙</td><td class="n">255</td><td class="n">199</td><td class="n warn">78.04%</td><td class="n good">90.22%</td><td></td></tr>
+<tr><td>800W 法国</td><td class="n">120</td><td class="n">71</td><td class="n bad">59.17%</td><td class="n bad">64.20%</td><td></td></tr>
+<tr><td>Shark800 西班牙</td><td class="n">200</td><td class="n">108</td><td class="n bad">54.00%</td><td class="n bad">56.30%</td><td></td></tr>
+<tr><td>Shark800 法国</td><td class="n">160</td><td class="n">79</td><td class="n bad">49.38%</td><td class="n bad">51.33%</td><td></td></tr>
+<tr><td>Shark700 西班牙 / 法国</td><td class="n">120 / 90</td><td class="n">28 / 36</td><td class="n bad">23.33% / 40.00%</td><td class="n bad">26.66% / 44.39%</td><td>落后最多,她的计划里已列为待解决</td></tr>
+<tr><td>Shark600 西班牙 / 法国</td><td class="n">40 / 30</td><td class="n">10 / 16</td><td class="n bad">25.00% / 53.33%</td><td class="n bad">27.11% / 54.65%</td><td></td></tr>
+<tr><td><b>合计</b></td><td class="n">1,015</td><td class="n">604</td><td class="n bad">59.51%</td><td class="n bad">61.92%</td><td>合计行含 Alien500(无目标)的 53 件、¥14,840;剔除后销量 547 / 1,015 = 53.9%,销售额 ¥301,032 / ¥515,386 = 58.4%。各行加总为 600 件、¥315,872,与合计行 604 件、¥319,145 相差 4 件、¥3,273</td></tr>
+<tr><td colspan="6"><b>庄泽林(广告销量 / 广告销售额,单位 ¥)</b></td></tr>
+<tr><td>英国</td><td class="n">445</td><td class="n">409</td><td class="n good">91.91%</td><td class="n warn">85.83%</td><td></td></tr>
+<tr><td>意大利</td><td class="n">325</td><td class="n">260</td><td class="n warn">80.00%</td><td class="n bad">67.44%</td><td>最落后站点,与他的 CPC 与详情页转化判断一致</td></tr>
+<tr><td>法国</td><td class="n">140</td><td class="n">159</td><td class="n good">113.57%</td><td class="n good">92.96%</td><td></td></tr>
+<tr><td>加拿大</td><td class="n">217</td><td class="n">161</td><td class="n warn">74.19%</td><td class="n good">91.06%</td><td>PPT 正文没有讨论加拿大</td></tr>
+<tr><td><b>合计</b></td><td class="n">1,127</td><td class="n">989</td><td class="n warn">87.76%</td><td class="n warn">82.60%</td><td></td></tr>
+<tr><td colspan="6"><b>张媛(¥)</b>:11 月销售目标 758,333.34,实际 819,617.96,完成 <span class="good">108.08%</span>;大促 12 天贡献 385,828.40(占全月 47.07%)。</td></tr>
+</table>
+<div class="note">周银燕、张倩、蔡启东的文件里没有目标表。</div>
+</div>
+
+<!-- 03 周银燕 -->
+<div class="card">
+<h2><span class="no">03</span>周银燕:欧洲 Tilswall(D400DC、ITD400AC、UK-D400AC)</h2>
+<div class="who"><span class="chip">PPT 8 页</span><span class="chip">币种 ¥(€ 为日表)</span><span class="chip">11-19~11-30</span></div>
+<h3>关键数据</h3>
+<table>
+<tr><th>指标(父 ASIN 汇总,共 68 条)</th><th class="n">数值</th><th class="n">环比</th></tr>
+<tr><td>订单量 / 销售额</td><td class="n">631 / ¥141,952.65</td><td class="n good">+1,068.52% / +1,085.84%</td></tr>
+<tr><td>Sessions / 转化率</td><td class="n">11,379 / 5.12%</td><td class="n">+923.29% / +5.35%</td></tr>
+<tr><td>广告花费 / ACoS</td><td class="n">¥67,036.51 / <span class="bad">79.89%</span></td><td class="n">+1,096.27% / +2.19%</td></tr>
+<tr><td>ACoAS / 广告订单占比</td><td class="n">47.22% / 62.28%</td><td class="n">+0.88% / +20.12%</td></tr>
+<tr><td>退款率</td><td class="n bad">14.04%</td><td class="n">+51.62%</td></tr>
+</table>
+<table>
+<tr><th>重点链接</th><th class="n">订单</th><th class="n">销售额</th><th class="n">ACoS</th><th class="n">ACoAS</th><th>备注</th></tr>
+<tr><td>ITD400AC B0H14CN6WJ</td><td class="n">135</td><td class="n">¥28,857</td><td class="n bad">68.63%</td><td class="n">41.49%</td><td>小类排名 11/19~11/24 为 1,11/25 起降到 2、4、5(11/27~28),11/29~30 回到 4</td></tr>
+<tr><td>D400DC B0HG55393Y</td><td class="n">124</td><td class="n">¥26,658</td><td class="n bad">121.72%</td><td class="n">50.59%</td><td>排名 4→13(11/28)→6(11/30)</td></tr>
+<tr><td>B0HJW1HYHJ</td><td class="n">92</td><td class="n">¥20,237</td><td class="n bad">67.16%</td><td class="n">41.09%</td><td></td></tr>
+<tr><td>B0HT64JRKS</td><td class="n">74</td><td class="n">¥17,626</td><td class="n bad">85.25%</td><td class="n">44.20%</td><td></td></tr>
+<tr><td>B0HSRPGWRL</td><td class="n">32</td><td class="n">¥7,374</td><td class="n bad">109.86%</td><td class="n">62.50%</td><td>ACoS 超 100%</td></tr>
+</table>
+<p class="sub">前 11 条链接合计销售额 ¥137,148,占总额 96.6%。其中 10 条 ACoS 高于 60%,只有 B0H6HNN3LF 为 23.84%。</p>
+<h3>她的总结</h3>
+<ul>
+<li>D400DC:评分在活动期竞争激烈时下降,转化与流量降低;通过引入高权重词和"油漆买一赠一"拉回单量与排名。</li>
+<li>ITD400AC:11/23 竞品 ENEACRO 新增 29.95 变体,广告订单减少,站外无效。计划:蓝色集中推广,日均 6~8 单后翻新白色。</li>
+<li>各站点高峰日:ES 11/23(约 38 单)、DE 11/27(约 57)、FR 11/27(约 74)、IT 11/19(约 44)。</li>
+<li>DE:SP 点击率、转化率下降,CPC 抬高,建议把 80% 预算集中到历史高权重词;SB/SD 转化和订单向好但基数小、ACoS 仍高。ES:投入产出高,可适当抬 CPC 多拿曝光。</li>
+</ul>
+<h3>数据核验</h3>
+<ul>
+<li><span class="tag t-ok">数据支持</span>D400DC 买一赠一有效:11/22 评分降低后转化率从 9.56%(11/20)掉到 2.17%(11/25);11/27 做买一赠一 code 并加高转化词后,订单 11→16→13→11,转化率最高 11.51%(11/28),排名从 13(11/28)回到 6(11/30)。</li>
+<li><span class="tag t-ok">数据支持</span>ITD400AC 站外无效:11/25 做 19.99 站外,当天及次日订单仍只有 6~8 单;11/24 订单 6 单(11/19~20 为 20、23 单),与 11/23 竞品变体上线时间吻合。</li>
+<li><span class="tag t-ok">数据支持</span>ES 高峰 11/23 约 38 单、11/27 第二波约 30 单,与她的图一致;DE、FR、IT 的高峰日引用其文字,未逐图核对。</li>
+<li><span class="tag t-part">部分支持</span>DE"点击率、转化率、CPC 向权重低发展":所有广告活动口径下转化率仅 -0.50%、点击率 -8.45%、CPC +3.25%,SP 口径的变化更明显(转化 -13%、点击率 -11%)。</li>
+<li><span class="tag t-bad">需修正</span>"acoas 上升 47.22%"应为 ACoAS 数值 47.22%,环比 +0.88%;DE 与 ES 的 ACoS 环比相同(9.78%),需核对。</li>
+</ul>
+<h3>补充发现</h3>
+<ul>
+<li>总结没有提到最大问题:D400DC 买一赠一拉回了单量,但整期 ACoS 仍是 121.72%,12 天里有 8 天单日 ACoS 超过 120%(11/19、21、22、24、25、27、29、30),最高 11/21 为 230.35%。</li>
+<li>订单环比 +1,068% 的基数极小(对比期这些链接多数尚未出单),不宜当作"增长能力"。</li>
+</ul>
+</div>
+
+<!-- 04 庄泽林 -->
+<div class="card">
+<h2><span class="no">04</span>庄泽林:意大利 / 法国 / 英国 400AC 广告</h2>
+<div class="who"><span class="chip">PPT 7 页</span><span class="chip">广告环比为主</span></div>
+<h3>关键数据</h3>
+<p>广告目标完成:广告销量 989 / 1,127(87.76%),广告销售额 ¥256,299.83 / ¥310,274.30(82.60%)。意大利最低(67.44%),法国销量超额(113.57%)。</p>
+<table>
+<tr><th>截图:意大利广告位(环比)</th><th class="n">花费</th><th class="n">广告销售额</th><th class="n">ACoS</th><th class="n">订单</th><th class="n">转化率</th><th class="n">CPC</th></tr>
+<tr><td>搜索结果顶部(首页)</td><td class="n">373.81</td><td class="n">678.81</td><td class="n good">55.07%</td><td class="n">21</td><td class="n">4.82%(+27.13%)</td><td class="n">0.86</td></tr>
+<tr><td>商品详情页</td><td class="n">155.46</td><td class="n">149.64</td><td class="n bad">103.89%</td><td class="n">5</td><td class="n bad">2.53%(-29.86%)</td><td class="n">0.79(+12.87%)</td></tr>
+<tr><td>搜索结果其余位置</td><td class="n">85.07</td><td class="n">144.59</td><td class="n warn">58.84%</td><td class="n">4</td><td class="n">2.76%</td><td class="n">0.59(+13.48%)</td></tr>
+</table>
+<table>
+<tr><th>截图:法国搜索词</th><th class="n">花费</th><th class="n">销售额</th><th class="n">ACoS</th><th>英国搜索词</th><th class="n">花费</th><th class="n">销售额</th><th class="n">点击/订单</th><th class="n">ACoS</th></tr>
+<tr><td>pistolet a peinture</td><td class="n">266.37</td><td class="n">531.44</td><td class="n warn">50.12%</td><td>paint sprayer</td><td class="n">235.38</td><td class="n">260.24</td><td class="n">105 / 9</td><td class="n bad">90.45%</td></tr>
+<tr><td>pistolet peinture</td><td class="n">106.93</td><td class="n">165.79</td><td class="n warn">64.50%</td><td>paint sprayer for walls and ceilings</td><td class="n">104.33</td><td class="n">228.89</td><td class="n">49 / 7</td><td class="n warn">45.58%</td></tr>
+<tr><td>pistolet à peinture</td><td class="n">20.51</td><td class="n">27.98</td><td class="n bad">73.30%</td><td>fence paint sprayer</td><td class="n">44.01</td><td class="n">83.46</td><td class="n">21 / 3</td><td class="n warn">52.73%</td></tr>
+<tr><td>pistolet a peinture electrique</td><td class="n">38.99</td><td class="n">27.98</td><td class="n bad">139.35%</td><td>cordless paint sprayer</td><td class="n">35.88</td><td class="n">27.93</td><td class="n">17 / 1</td><td class="n bad">128.46%</td></tr>
+</table>
+<h3>他的总结</h3>
+<ul>
+<li>意大利:CPC 上升(竞品加投 + 自身销量下滑导致权重回落);转化率下滑主因是详情页位置;销量下滑来自关键词自然排名回落和详情页转化走低。计划:分活动精细评估,调整详情页花费,加强搜索位以拉升自然排名。</li>
+<li>法国:CPC 走高,搜索位转化下滑(推测是竞品 Wagner 加大搜索位投放);蓝色变体是新链接,ACoS 上涨突出;订单集中在两个大词,SP 在这两个词上花费占比不足一半。</li>
+<li>英国:转化率提升但 CPC 涨幅大使 ACoS 走高;首页和商品位置转化更好,场景词转化提升突出。计划:下调 CPC,预算向优质位置和场景词倾斜。</li>
+<li>9 条广告侧经验(提前 3 天开启广告、活动前 1 天不大改、提前搭 SB 品牌集、提前建竞品 ASIN 定投、提前搭 SD 人群包、提前整理否定词、预算阶梯上调、区分主推/辅助变体等)。</li>
+</ul>
+<h3>数据核验</h3>
+<ul>
+<li><span class="tag t-ok">数据支持</span>意大利详情页是弱项:ACoS 103.89%(顶部 55.07%),转化率 -29.86%,CPC +12.87%。<span class="mut">样本只有 198 次点击、5 单,偏小。</span></li>
+<li><span class="tag t-ok">数据支持</span>英国"场景词转化好":walls and ceilings 与 fence 的点击→订单转化约 14.3%(7/49、3/21),大词 paint sprayer 约 8.6%(9/105),cordless 5.9%(1/17)。</li>
+<li><span class="tag t-part">部分支持</span>法国"大词应强化精准":两个大词 ACoS 为 50.12%、64.50%,订单集中,但仍高于 25% 目标;"SP 花费占比不足一半"无法核验(截图未给总花费,仅看到的 6 个词里这两词占 71%)。</li>
+<li><span class="tag t-na">无法核验</span>CPC 上升、竞品加投、自然排名回落等因果判断,文件里没有对应的竞品或排名数据。</li>
+<li><span class="tag t-na">无法核验</span>9 条经验没有给出本次大促里"做了与没做"的对照数据。其中"预算阶梯上调""提前 3 天打开广告"与陈樟辉、蔡启东的经验一致。</li>
+</ul>
+<h3>补充发现</h3>
+<ul>
+<li>意大利三个广告位合计花费 614.34、广告销售额 973.04,ACoS 63.1%。若详情页的 155.46 花费能按首页 55.07% 的 ACoS 产出,广告销售额约 282,比现有的 149.64 多约 133(<span class="mut">仅为估算,假设首页能按比例放量</span>)。</li>
+<li>他的意大利、英国"自然排名推进方案"列出了关键词分层(意大利:冲前三、进第一页、进第三页;英国:paint sprayer 冲前五,另有前十词与第一页词),但没有当前排名数据,无法验证进度。</li>
+</ul>
+</div>
+
+<!-- 05 徐钰芳 -->
+<div class="card">
+<h2><span class="no">05</span>徐钰芳:DE 为主多链接(106S、101、102、107、108、Hornet)</h2>
+<div class="who"><span class="chip">PPT 12 页</span><span class="chip">币种 €(Hornet 汇总行写 US$)</span><span class="chip">11-19~11-30 对比 11-07~11-18</span></div>
+<h3>关键数据</h3>
+<table>
+<tr><th>链接</th><th class="n">销售额</th><th class="n">销售额环比</th><th class="n">订单</th><th class="n">毛利润 / 毛利率</th><th class="n">广告花费</th><th class="n">ACoS</th><th class="n">ACoAS</th><th>她的结论</th></tr>
+<tr><td>106S-DE</td><td class="n">€19,284.57</td><td class="n bad">-39.44%</td><td class="n">1,051(-29.79%)</td><td class="n">€3,284.27 / 17.03%</td><td class="n">€3,127.90(-6.8%)</td><td class="n good">26.42%</td><td class="n">16.22%(10.54%)</td><td>可售数量少,广告预算控制到 50%,恢复后开 BD</td></tr>
+<tr><td>101-DE</td><td class="n">€15,918.79</td><td class="n good">+56.12%</td><td class="n">964(+78.19%)</td><td class="n warn">€197.90 / 1.24%</td><td class="n">€4,764.15(+57.7%)</td><td class="n warn">38.97%</td><td class="n">29.93%</td><td>优化 ACoS</td></tr>
+<tr><td>102-DE</td><td class="n">€12,263.71</td><td class="n good">+329.08%</td><td class="n">402(+396.30%)</td><td class="n warn">€135.28 / 1.10%</td><td class="n">€2,361.48(+218%)</td><td class="n warn">30.44%</td><td class="n">19.26%</td><td>保持节奏,继续收利润</td></tr>
+<tr><td>102-US</td><td class="n">US$1,334.62</td><td class="n bad">-25.67%</td><td class="n">44(+2.33%)</td><td class="n bad">US$-209.02 / -15.66%</td><td class="n">US$441.88(+128.8%)</td><td class="n bad">56.74%</td><td class="n bad">33.11%(10.76%)</td><td>建议翻新,评分 4.0,广告转化很差</td></tr>
+<tr><td>107</td><td class="n">€5,183.15</td><td class="n good">+380.12%</td><td class="n">200(+506.06%)</td><td class="n bad">€-310.31 / -5.99%</td><td class="n">€1,820.83(+175.6%)</td><td class="n warn">41.26%</td><td class="n">35.13%</td><td>优化 ACoS,收缩投放</td></tr>
+<tr><td>Hornet(DE/FR/ES/IT)</td><td class="n">€4,389.00(20 单)</td><td class="n mut">—</td><td class="n">20</td><td class="n mut">未给</td><td class="n">€3,343.14</td><td class="n bad">115.94%</td><td class="n mut">—</td><td>增加小站点投放;SP 大幅增加投放词量</td></tr>
+</table>
+<p class="sub">106S-DE 括号内为对比期 ACoAS(10.54%)。106S-AU、101-US、108 页只有文字或不适用,无数据可引用。</p>
+<h3>她的总结</h3>
+<ul>
+<li>头部链接在大促需要加防守,避免被竞品冲掉排名。</li>
+<li>大幅推流不一定精准,需酌情降竞价,避免 ACoS 过高。</li>
+<li>大促预算必须充足,保证高峰时段有广告在跑。</li>
+<li>平时不出单的产品,大促给较大折扣并加大投放,订单会比平时多。</li>
+</ul>
+<h3>数据核验</h3>
+<ul>
+<li><span class="tag t-ok">数据支持</span>106S-DE 因库存受限:销售额 -39.44%、订单 -29.79%,而广告花费只降 6.8%,ACoAS(广告花费占总销售额)从 10.54% 升到 16.22%,自然销量跌得比广告更多。降广告预算到 50% 的方向合理。</li>
+<li><span class="tag t-ok">数据支持</span>101-DE 要优化 ACoS:花费增加 €1,743(+57.7%),毛利润只增 €10;毛利率从 1.84% 降到 1.24%。</li>
+<li><span class="tag t-part">部分支持</span>102-DE"继续收利润":订单 +396%,但毛利润仅 €135(1.10%),严格说是刚转正(对比期 -€268),利润空间薄。</li>
+<li><span class="tag t-part">部分支持</span>102-US"广告转化很差":广告转化率 16.19%(对比期 16.60%),并不差。真正的问题是自然点击 -67%、广告花费 +128.8% 却没带来增量,TACOS 从 10.76% 升到 33.11%,毛利率 -15.66%;"翻新""库存压力"的判断文件内无数据。</li>
+<li><span class="tag t-bad">需修正</span>Hornet"增加小站点投放、大幅增加词量":当前 ACoS 为 115.94%,其中意大利 210.54%(3 单)、法国 251.69%(1 单)、德国 85.07%、西班牙 62.81%,没有一个站点低于 25%。在没有预算上限的情况下放量会扩大亏损。</li>
+<li><span class="tag t-ok">数据支持</span>"一些产品推流不精准要降竞价":107 的 ACoS 虽从 57.08% 降到 41.26%,毛利润仍为 -€310,与"收缩投放"一致。</li>
+</ul>
+<h3>补充发现</h3>
+<ul>
+<li>目标表合计行漏算 108 DE(见模块 00),已更正为销量 111.3%、销售额 110.7%;P1 一栏全部为空,无法评估利润达成。</li>
+<li>DE 目标完成最好的是 101(159.89%)和 102(127.00%),恰好是毛利率仅 1.1%~1.2% 的两条,完成率高不等于赚钱。</li>
+</ul>
+</div>
+
+<!-- 06 李佩莲 -->
+<div class="card">
+<h2><span class="no">06</span>李佩莲:西班牙 / 法国(Shark800、800W)</h2>
+<div class="who"><span class="chip">PPT 10 页</span><span class="chip">币种 ¥</span><span class="chip">黑五网一 11.19~11.30</span></div>
+<h3>关键数据</h3>
+<table>
+<tr><th>范围</th><th class="n">订单</th><th class="n">销售额</th><th class="n">毛利润 / 毛利率</th><th class="n">广告销售额</th><th class="n">ACoS</th><th class="n">ACoAS</th><th class="n">广告订单占比</th></tr>
+<tr><td>整体(ES+FR,本组产品)</td><td class="n">296(<span class="good">+41.63%</span>)</td><td class="n">¥143,460.75(+21.6%)</td><td class="n bad">¥-8,728.90 / -6.08%</td><td class="n">¥78,982.26</td><td class="n warn">45.18%</td><td class="n">24.87%</td><td class="n">65.54%</td></tr>
+<tr><td>Shark800</td><td class="n">126(<span class="good">+260%</span>)</td><td class="n">¥64,137.80(+162.63%)</td><td class="n bad">¥-1,422.78 / -2.22%</td><td class="n">¥40,963.51</td><td class="n good">34.33%(-13.26%)</td><td class="n good">21.93%(-13.93%)</td><td class="n">78.57%</td></tr>
+<tr><td>800W</td><td class="n">102(<span class="bad">-11.30%</span>)</td><td class="n">¥51,524.42(-20.65%)</td><td class="n bad">¥-1,471.93 / -2.86%</td><td class="n">¥24,226.78</td><td class="n bad">56.96%(+44.64%)</td><td class="n bad">26.78%(+24.10%)</td><td class="n">52.94%</td></tr>
+</table>
+<p class="sub">小类排名:Shark800 法国 #17、西班牙 #12;800W 法国 #36、西班牙 #11。</p>
+<h3>她的总结与措施</h3>
+<ul>
+<li>Shark800:集中预算打核心大词(精准、词组),剪辑视频做 SBV 测试,法国重打英语喷漆大词词组并增加首页溢价。</li>
+<li>800W:西班牙重打次核心词与高转化二级词,黑五后期加预算并按转化好的位置加溢价;法国围绕核心大词精准、词组、广泛三种匹配;增加 ASIN 投放,定投竞品 Wagner。</li>
+<li>工作计划:大促后阶梯式下调预算和竞价;Shark800 换 SKU 后重做广告结构;12 月 BD 前预热、BD 中放大、BD 后调整;Shark800 与 800W 小类目标前 5(800W 西班牙前 2)。</li>
+</ul>
+<h3>数据核验</h3>
+<ul>
+<li><span class="tag t-ok">数据支持</span>Shark800 的各项数字与截图一致(订单 +260%、销售额 +162.63%、转化 +75.86%、ACoS -13.26%、TACOS -13.93%)。</li>
+<li><span class="tag t-ok">数据支持</span>800W 的 ACoS +44.64%、TACOS +24.1%、销售额 -20.65% 与截图一致;她文字里的销量 -12.07% 与截图订单量 -11.30% 略有差异,可能是销量与订单口径不同。</li>
+<li><span class="tag t-part">部分支持</span>"广告销量、转化率、ACoS 同时提升"只对 Shark800 成立;800W 是转化与量一起下降、ACoS 上升,总结里把两者放在一个"需要降 ACoS"的结论里,但 800W 的措施(三种匹配拉大词)尚未见到效果。</li>
+</ul>
+<h3>补充发现</h3>
+<ul>
+<li>Shark800 的 -¥1,423 亏损全部来自志留纪店铺的 SKU:糟源苑店铺的两条 ASIN 合计 <span class="good">+¥2,764</span>(西班牙 +¥2,665、法国 +¥99),志留纪店铺的 6 行合计 <span class="bad">-¥4,187</span>(仅 3 单)。这与她计划里"换 SKU"相关,换 SKU 后新 SKU 没有权重但仍有成本,需要在映射前确认。</li>
+<li>目标完成:604 / 1,015 件(59.51%),Shark700 完成最差(西班牙 23.33%、法国 40.00%),计划里已有对应目标(小类前 30)。</li>
+</ul>
+</div>
+
+<!-- 07 张倩 -->
+<div class="card">
+<h2><span class="no">07</span>张倩:UK + DE(喷漆枪)</h2>
+<div class="who"><span class="chip">xlsx 1 个工作表 + 4 张截图</span><span class="chip">币种 ¥</span><span class="chip">含 12.01~12.14 后续策略</span></div>
+<h3>关键数据</h3>
+<table>
+<tr><th>站点 / 产品</th><th class="n">销量</th><th class="n">销售额(¥)</th><th class="n">销售额环比</th><th class="n">转化率</th><th>小类排名</th><th class="n">ACoS</th><th class="n">ACoAS</th><th class="n">广告订单占比</th></tr>
+<tr><td>UK Shark600</td><td class="n">162</td><td class="n">46,802</td><td class="n good">+166.26%</td><td class="n">8.92%</td><td>#4</td><td class="n bad">50.19%</td><td class="n">28.99%</td><td class="n">66.67%</td></tr>
+<tr><td>UK 800W</td><td class="n">112</td><td class="n">44,330</td><td class="n good">+72.22%</td><td class="n">5.25%</td><td>#5</td><td class="n bad">70.10%</td><td class="n">39.02%</td><td class="n">65.18%</td></tr>
+<tr><td>UK Shark800</td><td class="n">62</td><td class="n">29,500</td><td class="n bad">-4.44%</td><td class="n">4.00%</td><td>#15</td><td class="n bad">73.94%</td><td class="n">33.29%</td><td class="n">53.23%</td></tr>
+<tr><td>UK Alien500(MT/DW)</td><td class="n">70</td><td class="n">17,907</td><td class="n good">+15.5%/+36.1%</td><td class="n">10.3% / 5.7%</td><td>#25 / #31</td><td class="n warn">41.4% / 50.5%</td><td class="n">24.0% / 47.1%</td><td class="n">65% / 96.7%</td></tr>
+<tr><td><b>UK 合计</b></td><td class="n">407(+82.51%)</td><td class="n">138,897(+55.19%)</td><td class="n"></td><td class="n">6.35%</td><td></td><td class="n bad">58.12%</td><td class="n">34.88%</td><td class="n">70.27%</td></tr>
+<tr><td>DE 800W</td><td class="n">94 + 5</td><td class="n">45,974 + 2,621</td><td class="n good">+148.63%</td><td class="n">3.65%</td><td>#21</td><td class="n bad">55.45%</td><td class="n">35.61%</td><td class="n">77.66%</td></tr>
+<tr><td>DE Shark800(两行)</td><td class="n">37 + 23</td><td class="n">18,760 + 11,829</td><td class="n good">+180% / +252%</td><td class="n">4.56% / 1.74%</td><td>#17</td><td class="n warn">53.63% / 38.42%</td><td class="n">16.61% / 24.14%</td><td class="n">37.84% / 73.91%</td></tr>
+<tr><td><b>DE 合计</b></td><td class="n">177(+150%)</td><td class="n">85,502(+140%)</td><td class="n"></td><td class="n">4.22%</td><td></td><td class="n bad">53.25%</td><td class="n">30.56%</td><td class="n">68.50%</td></tr>
+</table>
+<table>
+<tr><th>UK 毛利润(截图)</th><th class="n">销售额</th><th class="n">毛利润</th><th class="n">毛利率</th></tr>
+<tr><td>Shark600 B0H2RXCBWB</td><td class="n">¥46,824</td><td class="n bad">¥-15,571</td><td class="n bad">-33.25%</td></tr>
+<tr><td>800W B0HJYRYLF6</td><td class="n">¥44,330</td><td class="n bad">¥-20,545</td><td class="n bad">-46.35%</td></tr>
+<tr><td>Shark800 B0FM8BL4NF</td><td class="n">¥29,500</td><td class="n bad">¥-23,998</td><td class="n bad">-81.35%</td></tr>
+<tr><td>Alien500 B0H11QBNDP / B0HJ4HQ1CR</td><td class="n">¥9,861 / ¥8,065</td><td class="n bad">¥-1,317 / ¥-3,968</td><td class="n bad">-13.36% / -49.20%</td></tr>
+<tr><td><b>UK 汇总</b></td><td class="n">¥138,938</td><td class="n bad">¥-73,019</td><td class="n bad">-52.56%</td></tr>
+</table>
+<h3>她的总结</h3>
+<ul>
+<li>核心战果:UK 销量 +82.51%、销售额 +55.19%,Shark600 冲到 #4,800W 稳住 #6;DE 销量 +150%、销售额 +140%,800W 冲到 #21。"黑五流量红利抓得很准,自然流量占比显著提升(广告订单占比下降 16%~35%)"。</li>
+<li>成功:站外折扣 + 高 Bid 抢 TOP 有效(UK Shark600 站外 61 单、站内 101 单);教训:UK 800W 11.22 丢购物车,2 天销量下滑。</li>
+<li>12 月:黑五结束后收缩非活动期广告,降 CPC、卡预算,优化 TACOS;DE 800W 白灰翻新解决差评;DE Shark800 店铺切换(糟源苑→志留纪)盯库存。</li>
+</ul>
+<h3>数据核验</h3>
+<ul>
+<li><span class="tag t-ok">数据支持</span>销量、销售额环比、排名(Shark600 #4、DE 800W #21)与表格一致;UK 800W 丢购物车为文字描述,无日数据可核。</li>
+<li><span class="tag t-part">部分支持</span>"自然流量占比显著提升":广告订单占比环比下降 16.21%(UK)、34.76%(DE),这是相对降幅,绝对水平仍是 UK 70.27%、DE 68.50%,TACOS 为 34.88% 和 30.56%,依赖广告的程度依然很高。</li>
+<li><span class="tag t-bad">需修正</span>总结没有提到 UK 毛利润 -¥73,019(截图是她自己放进文件的)。5 条链接全部为负,最差的 Shark800 毛利率 -81.35%(该链接未参加活动)。"战果"只看量与排名,漏掉了利润。</li>
+<li><span class="tag t-part">部分支持</span>"站外折扣 + 高 Bid 有效":Shark600 总销量 162 中站外占 61 单(37.7%),排名到 #4,但该链接毛利率 -33.25%,站外价为会员专享 24.86,是"用亏损换排名"。</li>
+<li><span class="tag t-bad">需修正</span>800W 小类排名表为 #5,总结写 #6。</li>
+</ul>
+<h3>补充发现</h3>
+<ul>
+<li>如果截图里的"毛利润"已经扣除广告费(¥48,462),那么即使不投广告,UK 仍亏约 ¥24,600,说明主要问题在价格、站外折扣或成本,而不只是广告。请确认毛利润口径。</li>
+<li>12 月 BD 价格:UK 800W 蓝 £42.49、UK Shark600 £33.99、UK Shark800 白 £54.98;DE 800W 蓝 €67.99(+12% code,折后 €59.83)、DE Shark800 蓝 €69.99。BD 前请先核算单件利润。</li>
+</ul>
+</div>
+
+<!-- 08 张媛 -->
+<div class="card">
+<h2><span class="no">08</span>张媛:多站点(测温枪、螺丝批)</h2>
+<div class="who"><span class="chip">PPT 14 页</span><span class="chip">币种 人民币元</span><span class="chip">利润 = 去皮毛利 3-自定义</span></div>
+<h3>关键数据</h3>
+<table>
+<tr><th>指标</th><th class="n">11-07~11-18</th><th class="n">11-19~11-30</th><th class="n">变化</th></tr>
+<tr><td>销售额</td><td class="n">274,094.06</td><td class="n">385,828.40</td><td class="n good">+40.76%</td></tr>
+<tr><td>订单量 / 平均每单销售额</td><td class="n">1,130 / 242.56</td><td class="n">1,839 / 209.80</td><td class="n good">+62.74% / -13.5%</td></tr>
+<tr><td>Sessions / 订单转化率</td><td class="n">14,951 / 7.56%</td><td class="n">22,290 / 8.25%</td><td class="n good">+49.09% / +0.69pp</td></tr>
+<tr><td>自定义利润 / 利润率</td><td class="n">10,986.33 / 4.02%</td><td class="n">4,793.06 / 2.70%</td><td class="n bad">-56.37% / -1.32pp</td></tr>
+<tr><td>广告花费 / 广告销售额</td><td class="n">34,718.97 / 89,523.40</td><td class="n">69,881.62 / 154,533.91</td><td class="n">+101.28% / +72.62%</td></tr>
+<tr><td>ACoS / TACOS</td><td class="n">38.78% / 12.67%</td><td class="n">45.22% / 18.11%</td><td class="n bad">+6.44pp / +5.45pp</td></tr>
+</table>
+<table>
+<tr><th>站点</th><th class="n">活动期销售额</th><th class="n">销售环比</th><th class="n">利润增减</th><th class="n">活动期利润率</th><th class="n">ACoS</th><th class="n">TACOS</th></tr>
+<tr><td>德国</td><td class="n">113,847</td><td class="n good">+88.68%</td><td class="n good">+367</td><td class="n">5.98%</td><td class="n warn">41.33%</td><td class="n">19.50%</td></tr>
+<tr><td>美国</td><td class="n">161,172</td><td class="n good">+41.82%</td><td class="n bad">-1,971</td><td class="n">0.99%</td><td class="n bad">47.28%</td><td class="n">13.52%</td></tr>
+<tr><td>意大利</td><td class="n">26,011</td><td class="n good">+25.41%</td><td class="n good">+1,196</td><td class="n good">11.73%</td><td class="n good">27.28%</td><td class="n">13.44%</td></tr>
+<tr><td>英国</td><td class="n">17,927</td><td class="n good">+115.75%</td><td class="n bad">-3,151</td><td class="n bad">-17.51%</td><td class="n bad">79.58%</td><td class="n bad">47.43%</td></tr>
+<tr><td>法国</td><td class="n">61,497</td><td class="n bad">-5.66%</td><td class="n bad">-3,053</td><td class="n">1.84%</td><td class="n bad">46.15%</td><td class="n">22.19%</td></tr>
+</table>
+<h3>她的总结</h3>
+<ul>
+<li>目标完成 108.08%;德国+美国贡献销售增量的 90.42%;意大利增利最多。</li>
+<li>三类产品、三种加预算条件:<b>主推款</b>(德意高配测温枪)分批加预算、每次核对新增订单与利润;<b>清库存款</b>(英国粉色低配测温枪)报活动价前先定清库件数和单件可接受亏损;<b>测试款</b>(美国螺丝批主链接)单列预算,分开记录广告归因订单与站外引流。</li>
+<li>法国两款粉色产品由盈转亏(广告费 208.70→3,973.58、10.17→2,504.06):清库存投放要设累计亏损上限,保 BS 排名与清库存广告分开记录。</li>
+<li>下次大促按前、中、后各三步执行(核对成交价与库存→每日留下次日决定→广告数据补齐后复核利润)。</li>
+</ul>
+<h3>数据核验</h3>
+<ul>
+<li><span class="tag t-ok">数据支持</span>我重算了她的 6 处关键数字,全部一致:德美销售增量占比 (53,507.29+47,523.49)÷111,734.34 = 90.42%;分站点销售额加总 385,828.40、订单 1,839;广告花费与广告销售额分站点加总等于总体;欧洲五站利润 14,763.54→10,584.01;英法合计减利 6,203.38;目标完成 819,617.96÷758,333.34 = 108.08%。</li>
+<li><span class="tag t-ok">数据支持</span>螺丝批主链接:广告订单 21→168,ACoS 65.02%→46.49%,但自定义利润 -5,142.75→-6,414.55,因此"ACoS 降了也不等于赚钱"。</li>
+<li><span class="tag t-part">部分支持</span>"意大利可分批加预算":意大利 ACoS 27.28%、利润率 11.73%,是 7 个站点中唯一接近 25% 目标的;但广告订单只有 70 单、花费 3,495,样本偏小。</li>
+</ul>
+<h3>补充发现</h3>
+<ul>
+<li>这份复盘是 8 份里唯一把"利润"放在核心位置、并按产品任务给出加预算条件的,其他人可以套用。</li>
+<li>西班牙、加拿大站广告订单太少(0 单、6 单),ACoS(122.64%、10.35%)参考价值低。</li>
+</ul>
+</div>
+
+<!-- 09 蔡启东 -->
+<div class="card">
+<h2><span class="no">09</span>蔡启东:美国 / 加拿大(Shark600 / 700 / 800 / 800W)</h2>
+<div class="who"><span class="chip">xlsx 4 个工作表 + 2 张截图</span><span class="chip">金额币种未标注,按表内数值</span></div>
+<h3>关键数据</h3>
+<table>
+<tr><th>站点 / 产品</th><th class="n">销量</th><th class="n">销售额</th><th class="n">销售额环比</th><th class="n">转化率</th><th class="n">小类排名</th><th class="n">ACoS</th><th class="n">ACoAS</th><th class="n">广告订单占比</th></tr>
+<tr><td>US Shark600</td><td class="n">611</td><td class="n">153,684</td><td class="n good">+398%</td><td class="n">7.57%</td><td class="n">#8</td><td class="n bad">69.74%</td><td class="n bad">49.26%</td><td class="n">68.31%</td></tr>
+<tr><td>US Shark700</td><td class="n">270</td><td class="n">128,951</td><td class="n good">+14.58%</td><td class="n">4.49%</td><td class="n">#30</td><td class="n warn">45.14%</td><td class="n">23.22%</td><td class="n">52.24%</td></tr>
+<tr><td>US Shark800</td><td class="n">329</td><td class="n">147,276</td><td class="n good">+41.70%</td><td class="n">3.71%</td><td class="n">#16</td><td class="n warn">46.63%</td><td class="n">21.50%</td><td class="n">50.46%</td></tr>
+<tr><td>US 800W</td><td class="n">130</td><td class="n">51,077</td><td class="n good">+19.00%</td><td class="n">3.24%</td><td class="n bad">#98</td><td class="n bad">62.18%</td><td class="n bad">43.95%</td><td class="n">76.38%</td></tr>
+<tr><td>CA Shark700 / 800 / 800W</td><td class="n">68 / 51 / 62</td><td class="n">28,983 / 21,688 / 22,698</td><td class="n good">+40% / +68% / +97%</td><td class="n">3.77% / 2.45% / 3.96%</td><td class="n">#10 / #43 / #11</td><td class="n warn">31.19% / 34.60% / 34.29%</td><td class="n">15.1% / 16.59%* / 27.82%*</td><td class="n">47% / 47% / 80%</td></tr>
+<tr><td><b>合计</b></td><td class="n">1,521</td><td class="n">554,357</td><td class="n good">+65.21%</td><td class="n">4.39%</td><td class="n"></td><td class="n bad">51.14%</td><td class="n">29.84%</td><td class="n">61.11%</td></tr>
+</table>
+<p class="sub">* 表内为 16.59、27.82,按百分数理解。我重算销量、销售额、广告订单、Sessions 合计均与总表一致。</p>
+<h3>分时段广告(我用 Sheet2、Sheet3 重算)</h3>
+<table>
+<tr><th>范围</th><th class="n">总花费</th><th class="n">总 ACoS</th><th class="n">0–7 点:花费占比 / 订单占比 / ACoS / 转化率</th><th class="n">7–22 点:花费占比 / 订单占比 / ACoS / 转化率</th></tr>
+<tr><td>60 天(10-04~12-02,广告订单 586)</td><td class="n">$16,665</td><td class="n">58.17%</td><td class="n bad">18.0% / 10.9% / 99.0% / 4.60%</td><td class="n good">76.6% / 84.3% / 52.3% / 7.74%</td></tr>
+<tr><td>30 天(表 Sheet2,广告订单 376)</td><td class="n">$12,853</td><td class="n">73.67%</td><td class="n bad">19.6% / 11.4% / 131.1% / 4.23%</td><td class="n good">75.6% / 83.5% / 65.6% / 7.82%</td></tr>
+</table>
+<h3>他的总结</h3>
+<ul>
+<li>黑五销量 1,521、销售额 554,356,环比 +65.21%;突出的是 S600;SB 整体一般,后续把品牌 SB 作为固定输入。</li>
+<li>S600 经验:黑五前维持好评分并备好备用链接;类目大部分流量在 BS 上,多做 BS ASIN 定投;抢高优势词和大词;链接下滑时可加站外;提前抬 CPC 20% 或改"提高和降低"竞价;提前布局 SB。</li>
+<li>后续:S600 降 CPC、逐步降 ACoS、广告只投 7–22 点;S700 先推绿色,蓝色翻新后切换;S800 等购物车恢复后主推蓝色;800W 主推蓝色;加拿大 S700、800W 库存少,维持现状,800W 提价到 89.99。</li>
+</ul>
+<h3>数据核验</h3>
+<ul>
+<li><span class="tag t-ok">数据支持</span>"广告只投 7–22 点":两个周期结论一致——7–22 点占花费 75.6%~76.6%、订单 83.5%~84.3%,ACoS 52.3%~65.6%;0–7 点占花费 18%~19.6%、订单只有 10.9%~11.4%,ACoS 99%~131%。</li>
+<li><span class="tag t-part">部分支持</span>"S600 表现突出":销售额 +398%、销量 611 居首,但 ACoS 69.74%、ACoAS 49.26% 在美国 4 个产品里最高,广告花费约占总销售额一半。突出的是规模,不是效率。</li>
+<li><span class="tag t-part">部分支持</span>"抬 CPC 20%":文件没有对照数据。60 天平均 CPC 为 $2.02,30 天为 $2.43,CPC 在升高;是否因此提升了转化无法核验。</li>
+<li><span class="tag t-na">无法核验</span>"SB 表现一般":文件无 SB 单独数据。</li>
+<li><span class="tag t-bad">需修正</span>US 800W 小类排名 #98、ACoS 62.18%,却被安排"主推蓝色并考虑合并黑色变体",计划缺少对排名落后原因的判断。</li>
+</ul>
+<h3>补充发现(节省测算)</h3>
+<ul>
+<li>若把 0–7 点广告关停:60 天可省约 $3,006,折算每月约 $1,503;ACoS 由 58.17% 降到约 53.3%,代价是少约 64 单(60 天,占 10.9%)。若只是降价而非关停,损失会更小。这是上限估算,时区与产品范围需要他确认(分时表没有标注产品,只在 S600 策略里提到 7–22 点)。</li>
+</ul>
+</div>
+
+<!-- 10 陈樟辉 -->
+<div class="card">
+<h2><span class="no">10</span>陈樟辉:美国 Dreamer400(AC / DC)与 Dreamer600</h2>
+<div class="who"><span class="chip">PPT 8 页</span><span class="chip">目标表 ¥,环比表 US$</span><span class="chip">11-19~11-30</span></div>
+<h3>关键数据(US$,环比)</h3>
+<table>
+<tr><th>范围</th><th class="n">销量</th><th class="n">销售额</th><th class="n">ACoS</th><th class="n">ACoAS</th><th class="n">毛利润</th><th class="n">广告花费</th><th class="n">CPC</th><th>他的判断</th></tr>
+<tr><td>D400 AC</td><td class="n">729(-3.95%)</td><td class="n">24,662(-14.68%)</td><td class="n bad">64.33%(+51.54%)</td><td class="n">37.24%</td><td class="n bad">-13,428</td><td class="n">9,185</td><td class="n">$1.95</td><td>不升反降,平日 BD 优于黑五</td></tr>
+<tr><td>D400 DC</td><td class="n">198(+98%)</td><td class="n">7,008(+66.58%)</td><td class="n warn">53.05%(-26.19%)</td><td class="n">38.13%</td><td class="n bad">-3,627</td><td class="n">2,672</td><td class="n">$1.70</td><td>效果上涨明显</td></tr>
+<tr><td>D600</td><td class="n">84(-39.57%)</td><td class="n">3,243(-52.38%)</td><td class="n bad">69.92%</td><td class="n">28.18%</td><td class="n bad">-1,144</td><td class="n">914</td><td class="n">$1.73</td><td>评分下降,无备用链接</td></tr>
+<tr><td><b>Dreamer 全部</b></td><td class="n">1,011(+1%)</td><td class="n">34,913(-12.85%)</td><td class="n bad">61.93%</td><td class="n">36.65%</td><td class="n bad">-18,672</td><td class="n">12,796</td><td class="n">$1.87</td><td>销量持平,客单价降,广告转化 10%→8%</td></tr>
+</table>
+<p class="sub">三条产品销量相加 729+198+84 = 1,011,与全部一致。全部产品广告转化率为 8.27%,毛利率 -53.48%。</p>
+<h3>他的总结</h3>
+<ul>
+<li>11 月销量完成 64.44%、P1 亏损 14.3 万 RMB;D400AC 达成率较高,D600 远低于预期。</li>
+<li>多条链接同步推进,避免单链接评分下滑后重新刷参考价;大促前提前上调基础 bid;大促期间拓宽流量渠道,预算向长尾词倾斜,避开头部大词高竞争。</li>
+</ul>
+<h3>数据核验</h3>
+<ul>
+<li><span class="tag t-ok">数据支持</span>D400AC "不升反降":销量 -3.95%、销售额 -14.68%、ACoS +51.54%(相对增幅),全部为负。D600 "错过大促":销量 -39.57%、销售额 -52.38%。</li>
+<li><span class="tag t-ok">数据支持</span>D400DC 上涨明显:销量 +98%、销售额 +66.58%、ACoS 降 26.19%,但仍亏 $3,627。</li>
+<li><span class="tag t-bad">需修正</span>"D400AC 目标达成率较高"依赖的 112.2% 用错了分母(按站内 1,500 而非总目标 2,100),修正后 80.1%;销售额达成率 91.78%,P1 实际 -¥104,434,目标 +¥15,846,是整个文件里缺口最大的一项。</li>
+<li><span class="tag t-part">部分支持</span>"预算向长尾词倾斜":文件没有他自己的长尾词数据;庄泽林英国词表里长尾场景词转化约 14%,优于大词约 8.6%,方向一致,但样本在不同站点。</li>
+</ul>
+<h3>补充发现</h3>
+<ul>
+<li>8 位负责人里只有他把"P1 -14.3 万"写进结论,但总结三条都在讲广告和链接,没有给出止损动作。美国三条 Dreamer 全部毛利润为负(合计 -$18,672)。</li>
+<li>平日 BD 优于黑五:黑五价格折扣叠加竞品集中促销,销量持平但客单价下降,应测算"不参加黑五价、只做 BD"的利润对比。</li>
+</ul>
+</div>
+
+<!-- 11 共性经验 -->
+<div class="card">
+<h2><span class="no">11</span>共性经验与证据强度</h2>
+<p class="sub">把 8 份总结里重复出现的经验归并,并标注证据是否来自本次数据。</p>
+<table>
+<tr><th>经验</th><th>提出者</th><th>证据强度</th><th>本次数据中的依据</th></tr>
+<tr><td>提前准备备用链接 / 参考价 / 评分,多条链接同步</td><td>周银燕、陈樟辉、蔡启东、张倩、庄泽林(区分主推辅助变体)</td><td><span class="tag t-ok">强</span></td><td>D600 因评分下降无备用链接,销量 -39.57%;UK Alien500 橙色评分跌到 3.6 后止损并翻新;D400DC 评分下降后单量与排名滑落</td></tr>
+<tr><td>大促前 3 天打开广告、阶梯上调预算,提前上调 bid / CPC</td><td>庄泽林、陈樟辉、蔡启东、徐钰芳</td><td><span class="tag t-part">中</span></td><td>各人 CPC 均上升;没有"提前做与没做"的对照。张媛的 CPC 反而由 8.40 降到 8.02(整体)</td></tr>
+<tr><td>提前布局 SB / SBV,把 SB 作为固定输入</td><td>庄泽林、蔡启东、周银燕(DE SB/SD 转化 +682%)</td><td><span class="tag t-part">弱</span></td><td>周银燕 SB/SD 基数小;蔡启东自评"表现一般";无花费与订单对照</td></tr>
+<tr><td>防守头部链接排名</td><td>徐钰芳、张倩、李佩莲、庄泽林</td><td><span class="tag t-part">中</span></td><td>ITD400AC 排名 1→5 后订单从 20+ 掉到 6~8/天;张倩 Shark600 抢到 #4 但毛利率 -33.25%</td></tr>
+<tr><td>大促后阶梯式收缩广告</td><td>李佩莲、张倩、张媛</td><td><span class="tag t-ok">强</span></td><td>所有线 ACoS 均高于 25%,UK/美国等多条线毛利润为负</td></tr>
+<tr><td>按产品任务(主推 / 清库存 / 测试)设预算和亏损上限</td><td>张媛</td><td><span class="tag t-ok">强</span></td><td>法国粉色产品广告费增加 3,764.88 后利润由正转负;美国螺丝批 ACoS 降了但仍亏</td></tr>
+<tr><td>广告投放时间收窄到 7–22 点</td><td>蔡启东</td><td><span class="tag t-ok">强</span></td><td>0–7 点 ACoS 99%~131%,7–22 点 52%~66%(模块 09)</td></tr>
+<tr><td>预算集中到历史高权重词</td><td>周银燕、陈樟辉(反向)、蔡启东、李佩莲</td><td><span class="tag t-part">有分歧</span></td><td>见模块 12</td></tr>
+</table>
+<div class="note">没有任何一份总结把"利润"当作主要结论,只有张媛、陈樟辉明确写了利润;张倩、李佩莲的文件里有利润数据,但总结中未使用。</div>
+</div>
+
+<!-- 12 分歧 -->
+<div class="card">
+<h2><span class="no">12</span>分歧与冲突</h2>
+<table>
+<tr><th>主题</th><th>观点 A</th><th>观点 B</th><th>数据怎么看</th></tr>
+<tr><td>投大词还是长尾词</td><td>周银燕:80% 预算集中到历史高权重词;蔡启东:抢大词;李佩莲:打核心大词</td><td>陈樟辉:预算向长尾词倾斜,避开头部大词;庄泽林:场景词转化更好</td><td>庄泽林英国:场景词转化约 14.3%,大词 8.6%;法国大词订单集中但 ACoS 50%~65%。建议"大词守排名、设预算上限;长尾和场景词拿效率"</td></tr>
+<tr><td>站外是否有效</td><td>张倩:UK Shark600 站外 61 单,有效(排名 #4)</td><td>周银燕:ITD400AC 做 24.99、19.99 站外没效果;陈樟辉与蔡启东未给数据</td><td>差异可能来自折扣深度和渠道。张倩的站外有量但毛利率 -33.25%;周银燕的站外订单无明显回升。需要对站外单独核算利润</td></tr>
+<tr><td>高 Bid 抢排名还是降 CPC</td><td>张倩(UK):高 bid + TOP 位持续抢占</td><td>庄泽林(UK):逐步下调 CPC,避免盲目抢位</td><td>UK 同时出现"排名上去"与"毛利润 -¥73,019、ACoS 58.12%"。建议为排名设定目标和退出条件,达到后立即降价</td></tr>
+<tr><td>大促是否值得参加</td><td>徐钰芳:平时不出单的产品给大折扣有效</td><td>陈樟辉:平日 BD 效果好于黑五</td><td>徐钰芳 102-DE 订单 +396%,但毛利率仅 1.10%;陈樟辉 D400AC 销售额 -14.68%。需逐条链接核算"折扣后利润"再决定</td></tr>
+</table>
+</div>
+
+<!-- 13 ACoS 分档 -->
+<div class="card">
+<h2><span class="no">13</span>ACoS 分档调价建议(按您的模板套用到链接 / 站点层级)</h2>
+<p class="sub">规则:ACoS 30%~50% → CPC 降 25%;50%~100% → CPC 降 40%;>100% → 考虑暂停。除已标注"样本不足"的 Hornet IT、FR(订单 3、1)外,样本订单均≥2。同时与"保排名"冲突时,以第 11、12 模块的退出条件为准。</p>
+<table>
+<tr><th>对象</th><th class="n">ACoS</th><th class="n">订单(样本)</th><th>建议</th><th>依据 / 注意</th></tr>
+<tr><td>周银燕 D400DC(欧洲)</td><td class="n bad">121.72%</td><td class="n">57 广告单</td><td><span class="bad">考虑暂停或大幅收缩</span></td><td>买一赠一拉回单量,但整期亏广告费</td></tr>
+<tr><td>周银燕 B0HSRPGWRL</td><td class="n bad">109.86%</td><td class="n">32(总订单)</td><td><span class="bad">考虑暂停</span></td><td>ACoAS 62.50%</td></tr>
+<tr><td>周银燕 ITD400AC / 其余 8 条 ACoS 60%~89%</td><td class="n bad">64%~89%</td><td class="n">—</td><td>CPC 降 40%</td><td>排名防守另需评估</td></tr>
+<tr><td>徐钰芳 Hornet IT / FR</td><td class="n bad">210.54% / 251.69%</td><td class="n">3 / 1</td><td><span class="bad">暂停,样本不足</span></td><td>IT 花费 €1,089.44、销售额 €517.46;FR €603.35、€239.72。暂停后 12 天可省约 €1,693 广告费,少约 €757 广告销售额</td></tr>
+<tr><td>徐钰芳 Hornet DE / ES</td><td class="n bad">85.07% / 62.81%</td><td class="n">13 / 8</td><td>CPC 降 40%</td><td>先于"大量增词"</td></tr>
+<tr><td>李佩莲 800W</td><td class="n bad">56.96%</td><td class="n">54 广告单</td><td>CPC 降 40%</td><td>销量也在下降,先看转化,不宜一次降太多(她计划阶梯下调)</td></tr>
+<tr><td>李佩莲 Shark800</td><td class="n warn">34.33%</td><td class="n">99 广告单</td><td>CPC 降 25%</td><td>ACoS 正在改善,毛利润亏损在志留纪 SKU</td></tr>
+<tr><td>张倩 UK Shark800 / 800W / Shark600</td><td class="n bad">73.94% / 70.10% / 50.19%</td><td class="n">33 / 57 / 91 广告单</td><td>CPC 降 40%</td><td>毛利率 -81.35% / -46.35% / -33.25%</td></tr>
+<tr><td>张倩 DE 800W / Shark800</td><td class="n bad">55.45% / 53.63%</td><td class="n">63 / 13 广告单</td><td>CPC 降 40%</td><td>DE 800W 评分 4.2,先翻新</td></tr>
+<tr><td>蔡启东 US S600 / 800W</td><td class="n bad">69.74% / 62.18%</td><td class="n">416 / 97 广告单</td><td>CPC 降 40%</td><td>S600 先收紧 0–7 点</td></tr>
+<tr><td>蔡启东 US S700 / S800;CA 全部</td><td class="n warn">45.14% / 46.63%;31%~35%</td><td class="n">140 / 165 / 105</td><td>CPC 降 25%</td><td>CA 库存少,优先维持</td></tr>
+<tr><td>陈樟辉 D400AC / D400DC / D600</td><td class="n bad">64.33% / 53.05% / 69.92%</td><td class="n">—</td><td>CPC 降 40%</td><td>D600 先补评分与备用链接</td></tr>
+<tr><td>张媛 美国 / 法国 / 德国</td><td class="n warn">47.28% / 46.15% / 41.33%</td><td class="n">188 / 179 / 342</td><td>CPC 降 25%</td><td>以利润为准,不单看 ACoS</td></tr>
+<tr><td>张媛 英国</td><td class="n bad">79.58%</td><td class="n">80</td><td>CPC 降 40%</td><td>TACOS 47.43%,利润率 -17.51%</td></tr>
+<tr><td>徐钰芳 101-DE / 107</td><td class="n warn">38.97% / 41.26%</td><td class="n">—</td><td>CPC 降 25%</td><td>101-DE 毛利率 1.24%、107 为 -5.99%</td></tr>
+</table>
+</div>
+
+<!-- 14 行动清单 -->
+<div class="card">
+<h2><span class="no">14</span>行动清单(可勾选)</h2>
+<p class="sub">预期效果只写有数据支撑的部分;"报告期合计"指 11-19~11-30(或各自注明的 60 天、30 天),折算每月按 ×30÷天数。</p>
+<table>
+<tr><th>优先级</th><th>负责人</th><th>耗时</th><th>具体操作</th><th>预期效果</th><th>完成</th></tr>
+<tr><td><span class="tag t-bad">P1 立即</span></td><td>张倩</td><td>0.5 天</td><td>核对 UK 毛利润 -¥73,019 的口径;Shark800(毛利率 -81.35%)、800W(-46.35%)先降价并停低效广告;BD 报价前测算单件利润</td><td>先摸清亏损来源;若 Shark800 停亏,可止住约 ¥24,000 的毛利润缺口(报告期合计)</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-bad">P1 立即</span></td><td>徐钰芳</td><td>0.5 天</td><td>Hornet 暂停意大利、法国广告(ACoS 210%、251%),德国、西班牙降价 40%,SP 增词先设日预算上限</td><td>报告期合计约省 €1,693,约少 €757 广告销售额,折算每月约省 €4,230</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-bad">P1 立即</span></td><td>周银燕</td><td>0.5 天</td><td>D400DC 与 B0HSRPGWRL(ACoS>100%)收缩或暂停;其余 ACoS 60%~89% 的链接降价 40%</td><td>总 ACoS 目标由 79.89% 先降到 60% 以内</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-bad">P1 立即</span></td><td>蔡启东</td><td>1 小时</td><td>确认时区和产品范围后,把 0–7 点广告关停或大幅降价</td><td>60 天可省约 $3,006(每月约 $1,503),ACoS 58.17%→约 53.3%,少约 64 单(10.9%)</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-bad">P1 立即</span></td><td>陈樟辉</td><td>1 天</td><td>三条 Dreamer 毛利润全部为负,逐条核算 BD / 黑五价格下的单件利润,设累计亏损上限;D600 补评分与备用链接</td><td>先止住 -$18,672 的毛利润缺口(报告期合计);D600 恢复到大促前水平</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-part">P2 本周</span></td><td>张倩</td><td>1 天</td><td>DE 800W 白灰翻新(12.01 已安排),评分从 4.2 回升;DE Shark800 切店铺期间盯库存</td><td>避免断货掉排名;评分回升</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-part">P2 本周</span></td><td>庄泽林</td><td>0.5 天</td><td>意大利详情页预算移向搜索首页;法国两个大词收紧到精准,收缩广泛与 ASIN 定投</td><td>详情页 ACoS 103.89% 对比首页 55.07%,估算可多带约 133 广告销售额(估算)</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-part">P2 本周</span></td><td>李佩莲</td><td>0.5 天</td><td>Shark800 换 SKU 前核算志留纪 SKU 的 -¥4,187 来源;800W 阶梯式降价(不一次降太多)</td><td>800W ACoS 56.96% 向 40% 以内靠拢</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-part">P2 本周</span></td><td>徐钰芳</td><td>0.5 天</td><td>102-US 先翻新并核对广告花费(+128.8% 无增量);101-DE、107 降价 25%</td><td>102-US 毛利率 -15.66% 先止亏</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-ok">P3 下周</span></td><td>全体</td><td>1 天</td><td>统一复盘模板:同币种、同周期、同利润口径;每个产品必填毛利润或 P1;目标表合计与达成率公式交叉核对</td><td>避免模块 00 列出的 9 条数据或表述问题</td><td><input type="checkbox"></td></tr>
+<tr><td><span class="tag t-ok">P3 下周</span></td><td>全体</td><td>0.5 天</td><td>下次大促前把 9 条广告经验(庄泽林)加上"成交价核对、亏损上限、每日留次日决定"(张媛)合并成一张清单</td><td>覆盖大促前、中、后三个阶段</td><td><input type="checkbox"></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>附录:局限与后续建议</h2>
+<h3>局限</h3>
+<ul>
+<li>大部分关键数据来自截图,我人工读取;未能读取的列(例如庄泽林、徐钰芳部分截图的日期、币种)已在表内标注或留空。</li>
+<li>各人币种、对比周期、利润口径不同;模块 01 只比较比例,不比较金额。</li>
+<li>文件里没有竞品、排名历史、库存等数据,所有因果判断(竞品加投、权重回落)标为"无法核验"。</li>
+<li>模块 13 把您的 ACoS 分档模板套到链接 / 站点层级,它原本用于搜索词层级,仅供参考。</li>
+</ul>
+<h3>后续建议</h3>
+<ul>
+<li>请相关负责人确认模块 00 的 9 条待核实项,确认后我可更新结论。</li>
+<li>若能提供各产品的搜索词报告或广告位报告,可用现有的分析流程做逐词、逐位置的验证(如 D400DC、Hornet、UK 全部链接)。</li>
+<li>各人缺少的数据:周银燕、庄泽林、蔡启东的利润;周银燕、张倩、蔡启东的目标表。</li>
+</ul>
+</div>
+
+<footer>数据来源:黑五复盘--周银燕 / 庄泽林 / 张媛 / 徐钰芳 / 李佩莲 / 陈樟辉(pptx),黑五复盘--张倩 / 蔡启东(xlsx)。生成日期 2026-12-07。</footer>
+</div>
+</body>
+</html>
