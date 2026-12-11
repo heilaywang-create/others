@@ -2,10 +2,12 @@ from rd import load
 from collections import defaultdict
 import html,datetime
 import sys
-SRC=sys.argv[1];OUT=sys.argv[2]
+SRC=sys.argv[1];OUT=sys.argv[2];FX=float(sys.argv[3])  # 人民币兑1美元
 R=load(SRC);rev={v:k for k,v in R[1].items()}
 M={'B':'国家','C':'铁三角','D':'产品品线','E':'产品','F':'27年销量','G':'27年销售额RMB','H':'27年P1 RMB','A':'站内|外'}
 rows=[{k:R[r].get(rev[n]) for k,n in M.items()} for r in sorted(R) if r>1]
+for x in rows:
+    for k in 'GH': x[k]=float(x.get(k) or 0)/FX
 f=lambda x,c:float(x.get(c) or 0)
 TQ=sum(f(x,'F') for x in rows);TS=sum(f(x,'G') for x in rows);TP=sum(f(x,'H') for x in rows)
 def agg(keyf):
@@ -19,7 +21,7 @@ def cls(v):return ' neg' if v<0 else ''
 def table(title,desc,data,heads,keyfmt,id_,search=False):
     h=f'<section><h2>{title}</h2><p class="d">{desc}</p>'
     if search:h+=f'<input class="q" placeholder="搜索型号或国家…" oninput="flt(this,\'{id_}\')">'
-    h+=f'<table id="{id_}"><thead><tr><th>#</th>'+''.join(f'<th>{x}</th>' for x in heads)+'<th class=n>销量(件)</th><th class=n>销量占比</th><th class=n>销售额(RMB)</th><th class=n>销售额占比</th><th class=n>P1(RMB)</th><th class=n>P1占比</th><th class=n>P1率</th><th class=bar>销售额占比图</th></tr></thead><tbody>'
+    h+=f'<table id="{id_}"><thead><tr><th>#</th>'+''.join(f'<th>{x}</th>' for x in heads)+'<th class=n>销量(件)</th><th class=n>销量占比</th><th class=n>销售额(USD)</th><th class=n>销售额占比</th><th class=n>P1(USD)</th><th class=n>P1占比</th><th class=n>P1率</th><th class=bar>销售额占比图</th></tr></thead><tbody>'
     mx=max((v[1] for _,v in data),default=1) or 1
     for i,(k,v) in enumerate(data,1):
         cells=''.join(f'<td>{e(str(c))}</td>' for c in keyfmt(k))
@@ -37,7 +39,7 @@ secs=[
  table('05 铁三角维度','按铁三角汇总（“Dreamer 铁三角”与“Dreamer铁三角”空格差异已合并）',byD,['铁三角'],lambda k:[k],'t5'),
 ]
 negr=[x for x in rows if f(x,'H')<0];NEGN=len(negr);NEGO=sum(1 for x in negr if x['A']=='站外');NEGI=NEGN-NEGO;NEGS=sum(f(x,'H') for x in negr)
-page=f'''<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>{SRC} 销量、销售额与P1报告</title><style>
+page=f'''<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>{SRC} 销量、销售额与P1报告(USD)</title><style>
 body{{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f5;color:#1f2937}}
 header{{background:#0d7849;color:#fff;padding:22px 32px}}header h1{{margin:0 0 6px;font-size:22px}}header div{{font-size:13px;opacity:.9}}
 .banner{{background:linear-gradient(135deg,#0d7849,#16a34a);color:#fff;display:flex;gap:16px;padding:18px 32px;flex-wrap:wrap}}
@@ -50,14 +52,23 @@ tr.t td{{font-weight:700;background:#f9fafb}}.q{{margin:0 0 8px;padding:6px 10px
 .note{{font-size:12px;color:#6b7280;line-height:1.8}}.pr{{position:fixed;right:16px;top:14px;background:#fff;color:#0d7849;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:700}}
 @media print{{.pr,.q{{display:none}}body{{background:#fff}}section{{box-shadow:none}}}}
 </style></head><body><button class="pr" onclick="window.print()">打印/导出PDF</button>
-<header><h1>2027年目标-AM1（2026.12.06版，不含巴西）：销量、销售额与P1报告</h1><div>数据来源：{SRC}｜生成时间：{datetime.date.today()}｜数据行 {len(rows)}｜国家 {len(byC)}｜品线 {len(byF)}｜型号 {len(byG)}｜铁三角 {len(byD)}</div></header>
-<div class="banner"><div><b>{TQ:,.0f} 件</b><span>总销量</span></div><div><b>¥{TS:,.0f}</b><span>总销售额(RMB)</span></div><div><b>¥{TP:,.0f}</b><span>总P1(RMB)</span></div><div><b>{TP/TS*100:.2f}%</b><span>整体P1率 = P1 ÷ 销售额</span></div></div>
+<header><h1>2027年目标-AM1（2026.12.06版，不含巴西）：销量、销售额与P1报告（美元）</h1><div>数据来源：{SRC}｜生成时间：{datetime.date.today()}｜数据行 {len(rows)}｜国家 {len(byC)}｜品线 {len(byF)}｜型号 {len(byG)}｜铁三角 {len(byD)}</div></header>
+<div class="banner"><div><b>{TQ:,.0f} 件</b><span>总销量</span></div><div><b>${TS:,.0f}</b><span>总销售额(USD)</span></div><div><b>${TP:,.0f}</b><span>总P1(USD)</span></div><div><b>{TP/TS*100:.2f}%</b><span>整体P1率 = P1 ÷ 销售额</span></div></div>
 <main>{"".join(secs)}
+
 <section><h2>口径说明</h2><div class="note">
-1. 销量、销售额、P1 分别取“27年销量”“27年销售额RMB”“27年P1 RMB”列，金额单位为人民币。每行这三列都等于表内 1–12 月计划之和。<br>
+1. 销量、销售额、P1 分别取“27年销量”“27年销售额RMB”“27年P1 RMB”列，原表金额为人民币，本报告所有金额已按 <b>1 美元 = {FX} 元人民币</b>（原表中美国站点汇率）统一换算为美元，销量不受影响，各占比与P1率不受汇率影响。每行这三列都等于表内 1–12 月计划之和。<br>
 2. <b>P1占比</b> = 该项P1 ÷ 全表P1合计；<b>P1率</b> = 该项“27年P1 RMB” ÷ “27年销售额RMB”，销售额为 0 时显示“-”。销量占比、销售额占比同理按各自合计计算。<br>
-3. 表中有 {NEGN} 行 P1 为负（站外 {NEGO} 行、站内 {NEGI} 行，合计 {NEGS:,.0f} 元），负值的 P1、P1占比、P1率用红色显示；P1占比为负表示该项拉低了整体 P1，各项占比之和仍为 100%。<br>
-4. 站内、站外都计入，同一型号×国家合并统计；“型号”取“产品”列，未合并相近名称（如“800W喷枪”与“SHARK800喷枪”）。</div></section></main>
+3. 表中有 {NEGN} 行 P1 为负（站外 {NEGO} 行、站内 {NEGI} 行，合计 ${NEGS:,.0f}），负值的 P1、P1占比、P1率用红色显示；P1占比为负表示该项拉低了整体 P1，各项占比之和仍为 100%。<br>
+4. 站内、站外都计入，同一型号×国家合并统计；“型号”取“产品”列，未合并相近名称（如“800W喷枪”与“SHARK800喷枪”）。</div></section>
+<section><h2>06 人员安排</h2><p class="d">各品线及公共岗位的人员配置</p><table><thead><tr><th>品线 / 类别</th><th>人员配置</th><th>备注</th></tr></thead><tbody>
+<tr><td><b>喷枪</b></td><td>3 位广告优化师（2 位 US + 1 位 UK\\EU）<br>2 位成熟运营<br>1 位助理</td><td></td></tr>
+<tr><td><b>Pinto</b></td><td>1 位成熟运营</td><td></td></tr>
+<tr><td><b>Hornet</b></td><td>2 位广告优化师<br>1 位成熟运营<br>1 位助理</td><td>助理与 Pinto 通用</td></tr>
+<tr><td><b>胶枪</b></td><td>1 位广告优化师<br>1 位成熟运营（会做广告的）<br>1 位中级运营<br>1 位助理</td><td></td></tr>
+<tr><td><b>测温枪</b></td><td>1 位广告优化师<br>1 位成熟运营 / 中级运营（会做广告的）</td><td></td></tr>
+<tr><td><b>其他</b></td><td>1 位折扣专员<br>2 位客服</td><td></td></tr>
+</tbody></table></section></main>
 <script>function flt(i,id){{var q=i.value.toLowerCase();document.querySelectorAll('#'+id+' tbody tr:not(.t)').forEach(function(r){{r.style.display=r.textContent.toLowerCase().indexOf(q)<0?'none':''}})}}</script></body></html>'''
 out=OUT
 open(out,'w',encoding='utf-8').write(page)
