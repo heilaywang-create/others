@@ -70,13 +70,13 @@ tr.t td{{font-weight:700;background:#f9fafb}}.q{{margin:0 0 8px;padding:6px 10px
 2. <b>P1占比</b> = 该项P1 ÷ 全表P1合计；<b>P1率</b> = 该项“27年P1 RMB” ÷ “27年销售额RMB”，销售额为 0 时显示“-”。销量占比、销售额占比同理按各自合计计算。<br>
 3. {NEGTXT}<br>
 4. 原表共 {N_ALL} 行，其中 {N_BLANK} 行为空白行、{N_ZERO} 行目标全为 0（含巴西各行），均未纳入统计，参与统计 {len(rows)} 行。站内、站外都计入，同一型号×国家合并统计；“型号”取“产品”列，未合并相近名称（如“800W喷枪”与“SHARK800喷枪”）。</div></section>
-<section><h2>06 人员安排</h2><p class="d">各品线及公共岗位的人员配置</p><table><thead><tr><th>品线 / 类别</th><th>人员配置</th><th>备注</th></tr></thead><tbody>
-<tr><td><b>喷枪</b></td><td>3 位广告优化师（2 位 US + 1 位 UK\\EU）<br>2 位成熟运营<br>1 位助理</td><td></td></tr>
-<tr><td><b>Pinto</b></td><td>1 位成熟运营</td><td></td></tr>
-<tr><td><b>Hornet</b></td><td>2 位广告优化师<br>1 位成熟运营<br>1 位助理</td><td>助理与 Pinto 通用</td></tr>
-<tr><td><b>胶枪</b></td><td>1 位广告优化师<br>1 位成熟运营（会做广告的）<br>1 位中级运营<br>1 位助理</td><td></td></tr>
-<tr><td><b>测温枪</b></td><td>1 位广告优化师<br>1 位成熟运营 / 中级运营（会做广告的）</td><td></td></tr>
-<tr><td><b>其他</b></td><td>1 位折扣专员<br>2 位客服</td><td></td></tr>
+<section><h2>06 人员安排</h2><p class="d">各品线及公共岗位的人员配置</p><table><thead><tr><th>品线 / 类别</th><th>人员配置</th></tr></thead><tbody>
+<tr><td><b>喷枪</b></td><td>3 位广告优化师（1 位 US + 各 1 位 UK\\EU）<br>2 位成熟运营<br>2 位助理</td></tr>
+<tr><td><b>Pinto</b></td><td>1 位成熟运营<br>1 位红人营销</td></tr>
+<tr><td><b>Hornet</b></td><td>2 位广告优化师<br>1 位成熟运营<br>1 位红人营销</td></tr>
+<tr><td><b>胶枪</b></td><td>2 位广告优化师<br>1 位成熟运营（会做广告的）<br>1 位助理</td></tr>
+<tr><td><b>测温枪</b></td><td>2 位广告优化师<br>1 位成熟运营 / 中级运营（会做广告的）</td></tr>
+<tr><td><b>其他</b></td><td>2 位折扣专员<br>2 位客服</td></tr>
 </tbody></table></section></main>
 <script>function flt(i,id){{var q=i.value.toLowerCase();document.querySelectorAll('#'+id+' tbody tr:not(.t)').forEach(function(r){{r.style.display=r.textContent.toLowerCase().indexOf(q)<0?'none':''}})}}</script></body></html>'''
 out=OUT
