@@ -40,19 +40,29 @@ for c in ('US','UK','DE','IT','FR','ES'):
             e=d.setdefault(norm(n),dict(name=n,units=None,gms=None,usrc='',gnote=''))
             e['units']=uv/total*fu;e['usrc']='份额表(1-10月)'
     BR[c]=d
-def rank(c,val,what,excl=None):
-    L=sorted([(b[what],b['name']) for k,b in BR[c].items() if b[what] is not None and k!=excl],reverse=True)
+BRL={('喷枪',c):BR[c] for c in BR}
+def _n(v):
+    if v is None:return None
+    try:return float(v)
+    except:return None
+def load_generic(line,sheetname,specs):
+    """胶枪/测温枪：品牌表周期按1-10月处理(与各国总计行一致)，用份额折算全年"""
+    Rg=S[sheetname]
+    for c,(b,g,u,rows) in specs.items():
+        key=(line,c);fu=sum(MK[key]['u']);fg=sum(MK[key]['g'])
+        u10=sum(MK[key]['u'][:10]);g10=sum(MK[key]['g'][:10]);d={}
+        for r in rows:
+            n=Rg.get(r,{}).get(b)
+            if not n:continue
+            gv=_n(Rg[r].get(g));uv=_n(Rg[r].get(u))
+            e=d.setdefault(norm(n),dict(name=n,units=None,gms=None,usrc='品牌表(1-10月)',gnote=''))
+            if gv is not None:e['gms']=gv/g10*fg
+            if uv is not None:e['units']=uv/u10*fu
+        BRL[key]=d
+load_generic('胶枪','2026年-胶枪',{'US':('B','C','D',range(31,44)),'UK':('E','F','G',range(31,41)),'DE':('H','I','J',range(31,40))})
+load_generic('测温枪','2026年-测温枪',{'US':('A','B','C',range(19,33)),'UK':('E','F','G',range(19,33)),'DE':('I','J','K',range(20,28)),'FR':('M','N','O',range(20,29))})
+def rank(bk,val,what,excl=None):
+    L=sorted([(b[what],b['name']) for k,b in BRL[bk].items() if b[what] is not None and k!=excl],reverse=True)
     above=[x for x in L if x[0]>val];below=[x for x in L if x[0]<=val]
     r=len(above)+1
     return r,L,(above[-1] if above else None),(below[0] if below else None)
-if __name__=='__main__':
-    T=targets('2027年目标第三版.xlsx')
-    INV={v:k for k,v in CC.items()}
-    for c in ('US','UK','DE','IT','FR','ES'):
-        key=('喷枪',c);t=T[('喷枪',INV[c])];fu=sum(MK[key]['u']);fg=sum(MK[key]['g'])
-        ts=t[1]/RATE[c]
-        ru=rank(c,t[0],'units');
-        print(c,'units mkt',round(fu),'target',round(t[0]),f'{t[0]/fu:.1%}','rank',ru[0],'of',len(ru[1]),[ (n,round(v)) for v,n in ru[1]][:9])
-        til=BR[c].get('TILSWALL');print('   TILSWALL units',round(til['units']) if til and til['units'] else None,'rank',(rank(c,til['units'],'units')[0] if til and til['units'] else None))
-        if any(b['gms'] for b in BR[c].values()):
-            rg=rank(c,ts,'gms');print('   GMV mkt',round(fg),'target',round(ts),f'{ts/fg:.1%}','rank',rg[0],[(n,round(v)) for v,n in rg[1]][:10]);print('   TILSWALL gms',round(til['gms']) if til and til['gms'] else None)

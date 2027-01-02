@@ -18,17 +18,17 @@ for line,cs in LINES.items():
         r=dict(mu=mu,mg=mg,mg_usd=usd_local(c,mg),tu=t[0],tg=t[1]/RATE[c],tg_usd=t[1]/USD,uyoy=m['uyoy'],gyoy=m['gyoy'],umiss=m['umiss'],gmiss=m['gmiss'])
         r['us']=r['tu']/mu;r['gs']=r['tg']/mg
         r['us_lo']=r['tu']/(mu*1.1);r['us_hi']=r['tu']/(mu*.9);r['gs_lo']=r['tg']/(mg*1.1);r['gs_hi']=r['tg']/(mg*.9)
-        if line=='喷枪':
-            til=BR[c].get('TILSWALL')
+        if True:
+            til=BRL[(line,c)].get('TILSWALL')
             for what,val,k in (('units',r['tu'],'u'),('gms',r['tg'],'g')):
-                have=any(b[what] is not None for b in BR[c].values())
+                have=any(b[what] is not None for b in BRL[(line,c)].values())
                 if not have:r[k+'rank']=None;continue
-                rk,L,ab,be=rank(c,val,what,excl='TILSWALL')
+                rk,L,ab,be=rank((line,c),val,what,excl='TILSWALL')
                 r[k+'rank']=(rk,len(L),ab,be)
                 if til and til[what] is not None:
-                    r[k+'til']=til[what];r[k+'tilrank']=rank(c,til[what],what)[0]
+                    r[k+'til']=til[what];r[k+'tilrank']=rank((line,c),til[what],what)[0]
                     r[k+'tilshare']=til[what]/(mu if what=='units' else mg)
-                r[k+'list']=rank(c,val,what)[1]
+                r[k+'list']=rank((line,c),val,what)[1]
         res[key]=r
 def between(rk,conv):
     if rk is None:return '无品牌数据'
@@ -47,7 +47,7 @@ def tr(cells,cls=''):return f'<tr class="{cls}">'+''.join(f'<td class="n">{c}</t
 def tdl(t):return f'<td class="txt">{e(t)}</td>'
 def tdn(t,cls=''):return f'<td class="n {cls}">{t}</td>'
 def unit_table(line):
-    cs=LINES[line];has=line=='喷枪'
+    cs=LINES[line];has=True
     hs=['国家','2026大盘销量（全年估）','大盘同比','2027目标销量','销量市占','市场-10%时','市场+10%时']+(['2026 TILSWALL 销量','2026 TILSWALL 份额','2026名次','2027目标名次','2027目标介于'] if has else [])
     h=f'<table><thead><tr>{TH(hs)}</tr></thead><tbody>'
     A=[0,0,0,0]
@@ -55,15 +55,16 @@ def unit_table(line):
         r=res[(line,c)]
         row=f'<tr><td>{INV[c]}</td>{tdn(fmtn(r["mu"]))}{tdn(("%+.1f%%"%(r["uyoy"]*100)),"neg" if r["uyoy"]<0 else "up")}{tdn(fmtn(r["tu"]))}{tdn("<b>"+p(r["us"])+"</b>")}{tdn(p(r["us_lo"]))}{tdn(p(r["us_hi"]))}'
         if has:
-            rk=r['urank'];n=rk[1] if rk else 0
-            row+=f'{tdn(fmtn(r["util"]) if "util" in r else "-")}{tdn(p(r["utilshare"]) if "utilshare" in r else "-")}{tdn("第 %d 名"%r["utilrank"] if "utilrank" in r else "-")}{tdn("<b>"+rktxt(rk)+"</b>")}{tdl(between(rk,cu(c)))}'
+            rk=r['urank']
+            if rk is None:row+=f'{tdn("-")}{tdn("-")}{tdn("-")}{tdn("-")}{tdl("无该国品牌销量数据")}'
+            else:row+=f'{tdn(fmtn(r["util"]) if "util" in r else "-")}{tdn(p(r["utilshare"]) if "utilshare" in r else "-")}{tdn("第 %d 名"%r["utilrank"] if "utilrank" in r else "未列入榜单")}{tdn("<b>"+rktxt(rk)+"</b>")}{tdl(between(rk,cu(c)))}'
             if 'util' in r:A[3]+=r['util']
         row+='</tr>';h+=row;A[0]+=r['mu'];A[1]+=r['tu']
     tot=f'<tr class="t"><td>可比国家合计</td>{tdn(fmtn(A[0]))}{tdn("")}{tdn(fmtn(A[1]))}{tdn("<b>"+p(A[1]/A[0])+"</b>")}{tdn(p(A[1]/(A[0]*1.1)))}{tdn(p(A[1]/(A[0]*.9)))}'
     if has:tot+=f'{tdn(fmtn(A[3]))}{tdn(p(A[3]/A[0]))}{tdn("")}{tdn("")}{tdl("")}'
     return h+tot+'</tr></tbody></table>',A
 def sales_table(line):
-    cs=LINES[line];has=line=='喷枪'
+    cs=LINES[line];has=True
     hs=['国家','2026大盘销售额（全年估，美元）','大盘同比','2027目标销售额（美元）','销售额市占','市场-10%时','市场+10%时']+(['2026 TILSWALL 销售额（美元）','2026 TILSWALL 份额','2026名次','2027目标名次','2027目标介于'] if has else [])
     h=f'<table><thead><tr>{TH(hs)}</tr></thead><tbody>'
     A=[0,0,0]
@@ -74,11 +75,15 @@ def sales_table(line):
             rk=r['grank']
             if rk is None:row+=f'{tdn("-")}{tdn("-")}{tdn("-")}{tdn("-")}{tdl("无该国品牌销售额数据")}'
             else:
-                row+=f'{tdn(fmtm(usd_local(c,r["gtil"])))}{tdn(p(r["gtilshare"]))}{tdn("第 %d 名"%r["gtilrank"])}{tdn("<b>"+rktxt(rk)+"</b>")}{tdl(between(rk,cg(c)))}'
-                A[2]+=usd_local(c,r['gtil'])
+                if 'gtil' in r:
+                    row+=f'{tdn(fmtm(usd_local(c,r["gtil"])))}{tdn(p(r["gtilshare"]))}{tdn("第 %d 名"%r["gtilrank"])}'
+                    A[2]+=usd_local(c,r['gtil'])
+                else:row+=f'{tdn("-")}{tdn("-")}{tdn("未列入榜单")}'
+                row+=f'{tdn("<b>"+rktxt(rk)+"</b>")}{tdl(between(rk,cg(c)))}'
         row+='</tr>';h+=row;A[0]+=r['mg_usd'];A[1]+=r['tg_usd']
     tot=f'<tr class="t"><td>可比国家合计</td>{tdn(fmtm(A[0]))}{tdn("")}{tdn(fmtm(A[1]))}{tdn("<b>"+p(A[1]/A[0])+"</b>")}{tdn(p(A[1]/(A[0]*1.1)))}{tdn(p(A[1]/(A[0]*.9)))}'
-    if has:tot+=f'{tdn("")}{tdn("")}{tdn("")}{tdn("")}{tdl("合计不含德国品牌数据")}'
+    miss=[INV[c] for c in cs if res[(line,c)]['grank'] is None]
+    if has:tot+=f'{tdn("")}{tdn("")}{tdn("")}{tdn("")}{tdl("品牌销售额合计不含"+"、".join(miss) if miss else "")}'
     return h+tot+'</tr></tbody></table>',A
 tabs={}
 for line in LINES:tabs[line]=(unit_table(line),sales_table(line))
@@ -99,9 +104,7 @@ plan_rows+=f'<tr class="t"><td>合计</td>{tdn(fmtn(sum(MK[("喷枪",c)]["u25"] 
 # ---- 摘要 ----
 def sumrow(line,c):
     r=res[(line,c)];x=f'<tr><td>{line}</td><td>{INV[c]}</td>{tdn(p(r["us"]))}'
-    if line=='喷枪':
-        x+=f'{tdn("<b>"+rktxt(r["urank"])+"</b>")}{tdn("第 %d 名"%r["utilrank"] if "utilrank" in r else "-")}{tdn(p(r["gs"]))}{tdn("<b>"+rktxt(r["grank"])+"</b>" if r["grank"] else "-")}{tdn("第 %d 名"%r["gtilrank"] if "gtilrank" in r else "-")}'
-    else:x+=f'{tdn("无品牌数据")}{tdn("-")}{tdn(p(r["gs"]))}{tdn("无品牌数据")}{tdn("-")}'
+    x+=f'{tdn("<b>"+rktxt(r["urank"])+"</b>" if r["urank"] else "无品牌数据")}{tdn("第 %d 名"%r["utilrank"] if "utilrank" in r else ("未列入榜单" if r["urank"] else "-"))}{tdn(p(r["gs"]))}{tdn("<b>"+rktxt(r["grank"])+"</b>" if r["grank"] else "无品牌数据")}{tdn("第 %d 名"%r["gtilrank"] if "gtilrank" in r else ("未列入榜单" if r["grank"] else "-"))}'
     return x+'</tr>'
 summary=''.join(sumrow(l,c) for l,cs in LINES.items() for c in cs)
 for l in LINES:
@@ -122,8 +125,17 @@ us=g('喷枪','US')
 usp26=usd_local("US",us["gtil"])/us["util"];usp27=us["tg_usd"]/us["tu"]
 F.append(f'美国是最大的一块：喷枪目标销量 {fmtn(us["tu"])} 件，约为 2026 年 TILSWALL（{fmtn(us["util"])} 件）的 {us["tu"]/us["util"]:.1f} 倍；销售额目标约为 2026 年的 {usd_local("US",us["tg"])/usd_local("US",us["gtil"]):.1f} 倍，因为目标均价 ${usp27:,.0f} 是 2026 年 ${usp26:,.0f} 的 {usp27/usp26:.1f} 倍（美国喷枪大盘均价约 ${us["mg_usd"]/us["mu"]:,.0f}）。高价型号能否放量，是美国目标的关键。')
 F.append(f'英国、意大利的销量目标只比 2026 年 TILSWALL 高 {(g("喷枪","UK")["tu"]/g("喷枪","UK")["util"]-1)*100:.0f}% 和 {(g("喷枪","IT")["tu"]/g("喷枪","IT")["utll"] if False else g("喷枪","IT")["tu"]/g("喷枪","IT")["util"]-1)*100:.0f}%，西班牙目标销量（{fmtn(g("喷枪","ES")["tu"])} 件）反而比 2026 年（{fmtn(g("喷枪","ES")["util"])} 件）低 {(1-g("喷枪","ES")["tu"]/g("喷枪","ES")["util"])*100:.0f}%。')
-F.append(f'胶枪：美国、英国、德国三国合计销量市占 {p(tot_line["胶枪"]["us"])}，其中英国 {p(g("胶枪","UK")["us"])}、德国 {p(g("胶枪","DE")["us"])}、美国 {p(g("胶枪","US")["us"])}。大盘没有胶枪的品牌数据，无法判断名次。')
-F.append(f'测温枪：法国销量市占 {p(g("测温枪","FR")["us"])}、德国 {p(g("测温枪","DE")["us"])}、英国 {p(g("测温枪","UK")["us"])}，美国只有 {p(g("测温枪","US")["us"])}。大盘没有测温枪的品牌数据，无法判断名次。')
+def rk1(r,k):
+    x=r.get(k+'rank');return '无数据' if x is None else rktxt(x)
+for _l in ('胶枪','测温枪'):
+    _cs=LINES[_l]
+    F.append(f'{_l}：销量名次 '+'、'.join(f'{INV[c]}{rk1(g(_l,c),"u")}（市占 {p(g(_l,c)["us"])}）' for c in _cs)+'；销售额名次 '+'、'.join(f'{INV[c]}{rk1(g(_l,c),"g")}（市占 {p(g(_l,c)["gs"])}）' for c in _cs)+'。')
+    _t=[]
+    for c in _cs:
+        r=g(_l,c)
+        if 'util' in r and 'gtil' in r:_t.append(f'{INV[c]}销量 {(r["tu"]/r["util"]-1)*100:+.0f}%、销售额 {(r["tg"]/r["gtil"]-1)*100:+.0f}%（大盘销量同比 {r["uyoy"]*100:+.0f}%）')
+        else:_t.append(f'{INV[c]}：TILSWALL 未列入 2026 年榜单')
+    F.append(f'{_l}目标相对 2026 年 TILSWALL：'+'；'.join(_t)+'。')
 F.append('以上名次假设 2027 年大盘规模与 2026 年持平、竞争品牌销量也不变；实际上市场增长或竞争对手增长都会使名次下降。“市场±10%”两列给出了份额的敏感范围。')
 fhtml=''.join(f'<li>{e(x)}</li>' for x in F)
 bads=[]
@@ -148,9 +160,9 @@ tr.t td{{font-weight:700;background:#f9fafb}}ul,ol{{line-height:1.9;font-size:13
 <table><thead><tr>{TH(["品线","国家","销量市占","销量名次","2026销量名次（TILSWALL）","销售额市占","销售额名次","2026销售额名次（TILSWALL）"])}</tr></thead><tbody>{summary}</tbody></table></section>
 <section><h2>02 喷枪</h2><p class="d">喷枪大盘有 6 国数据和品牌排名。名次 = 2027 年目标与 2026 年各竞品全年估算值比较（TILSWALL 是我方品牌，不作为竞品），只在大盘文件列出的品牌范围内排名。2026 名次是 TILSWALL 2026 年在列出品牌中的位置。</p>
 <h3>销量</h3>{tabs["喷枪"][0][0]}<h3>销售额</h3>{tabs["喷枪"][1][0]}</section>
-<section><h2>03 胶枪</h2><p class="d">胶枪大盘只有美国、英国、德国三国，且没有品牌数据，所以只能给出市占，不能给出名次。目标里的日本（{fmtn(T[("胶枪","日本")][0])} 件）和澳洲（{fmtn(T[("胶枪","澳洲")][0])} 件）没有大盘数据，未计入。</p>
+<section><h2>03 胶枪</h2><p class="d">胶枪大盘有美国、英国、德国三国，含品牌排名。目标里的日本（{fmtn(T[("胶枪","日本")][0])} 件）和澳洲（{fmtn(T[("胶枪","澳洲")][0])} 件）没有大盘数据，未计入。</p>
 <h3>销量</h3>{tabs["胶枪"][0][0]}<h3>销售额</h3>{tabs["胶枪"][1][0]}</section>
-<section><h2>04 测温枪</h2><p class="d">测温枪大盘有美国、英国、德国、法国四国，没有品牌数据。目标里的加拿大、意大利、西班牙没有大盘数据，未计入。</p>
+<section><h2>04 测温枪</h2><p class="d">测温枪大盘有美国、英国、德国、法国四国，含品牌排名。目标里的加拿大、意大利、西班牙没有大盘数据，未计入。</p>
 <h3>销量</h3>{tabs["测温枪"][0][0]}<h3>销售额</h3>{tabs["测温枪"][1][0]}</section>
 <section><h2>05 喷枪：大盘文件里的 2027 份额设定与本次目标对照</h2><p class="d">大盘文件的喷枪表里有一组“2027年市占率”设定：美国 10%，其他五国 20%，乘以 2025 年全年大盘销量，再将合计乘以 1.05 得到喷枪总销量 {fmtn(sum(MK[("喷枪",c)]["u25"]*PLAN[c] for c in PLAN)*1.05)}。下表把它和第三版目标的喷枪销量对照。</p>
 <table><thead><tr>{TH(["国家","2025大盘销量","设定份额","设定销量","第三版目标销量","目标 vs 设定","目标 ÷ 2025大盘"])}</tr></thead><tbody>{plan_rows}</tbody></table></section>
@@ -158,8 +170,10 @@ tr.t td{{font-weight:700;background:#f9fafb}}ul,ol{{line-height:1.9;font-size:13
 1. <b>大盘规模</b>：取大盘文件里 2026 年 1–11 月实际值，12 月按 2025 年 12 月乘以“2026 年已有月份 ÷ 2025 年同月”的同比系数估算，得到 2026 年全年。喷枪英国 2026 年 11 月销量录为 1,221 件（其他月份 1 万多件，同月金额正常），判断为录入错误，按估算处理；测温枪美国、英国没有 11 月数据，也按估算处理。2027 年大盘按 2026 年全年持平，表中“市场±10%”给出份额的敏感范围。<br>
 2. <b>金额币种</b>：大盘金额按当地货币处理（意大利 2026 年我方喷枪销售额折成欧元约 38 万，与大盘中 TILSWALL 的 GMS 38.07 万基本一致），目标销售额按各行汇率折成当地货币后再算份额，展示时统一换成美元。<br>
 3. <b>品牌年化</b>：喷枪销量份额表的合计是 1–10 月，GMS 品牌表是 1–11 月，均按各自份额乘以 2026 年全年大盘估算各品牌全年值。两表对同一品牌的销量有差异时，优先用份额表。<br>
-4. <b>名次含义</b>：只在大盘文件列出的品牌里排名（每国 5–9 个品牌），没有列出的品牌不参与比较，实际名次可能更靠后。名次还假设竞争对手 2027 年销量不变。<br>
-5. <b>品线对应</b>：目标的“喷枪”含 Pinto、Hornet 等全部喷枪型号；胶枪、测温枪按目标表的品线。螺丝批、配件及耗材没有大盘数据。<br>
+4. <b>名次含义</b>：只在大盘文件列出的品牌里排名（每国 5–11 个品牌），没有列出的品牌不参与比较，实际名次可能更靠后。名次还假设竞争对手 2027 年销量不变。<br>
+5. <b>胶枪、测温枪品牌表</b>：表上只写“2026年市占率”，没有注明月份。这两个表各国“总计”行都是 1–10 月合计，测温枪美国、英国的月度数据也只到 10 月，所以按 1–10 月处理，用品牌份额折算全年；如果实际是别的周期，名次会有变化。榜单里空着或写“-”的数据按缺失处理。测温枪美国榜单里没有 TILSWALL，2026 名次记为“未列入榜单”。<br>
+5-1. <b>品线对应</b>：目标的“喷枪”含 Pinto、Hornet 等全部喷枪型号；胶枪、测温枪按目标表的品线。螺丝批、配件及耗材没有大盘数据。<br>
+5-2. <b>胶枪美国“总计”行</b>：销量总计 1,214,410 与月度数据 1–10 月合计 1,498,350 对不上（金额总计是对得上的），本报告用月度数据。<br>
 6. <b>大盘文件内部的不一致</b>：2025 年喷枪“GMV 总表”里，英国、德国、意大利、西班牙、法国的金额约为月度数据合计的 3 倍，美国则基本一致（8363 万 vs 8240 万）。本报告统一使用月度数据，总表未采用，需要你确认口径。<br>
 7. <b>2026 年我方实际</b>：报告中的“2026 TILSWALL”取自大盘品牌表，我方内部 2026 年销售数据的销量比它高约 6%–17%，两者统计口径不完全相同。</div></section>
 </main></body></html>'''
@@ -192,18 +206,19 @@ X=[hdr]
 for l,cs in LINES.items():
     for c in cs:
         r=res[(l,c)]
-        X.append([l,INV[c],round(r['mu']),r['uyoy'],round(r['tu']),r['us'],r['us_lo'],r['us_hi'],rktxt(r['urank']) if l=='喷枪' else '无品牌数据',round(r['util']) if 'util' in r else '',r.get('utilshare',''),('第%d名'%r['utilrank']) if 'utilrank' in r else '',round(r['mg_usd']),r['gyoy'],round(r['tg_usd']),r['gs'],r['gs_lo'],r['gs_hi'],(rktxt(r['grank']) if r['grank'] else '无品牌数据') if l=='喷枪' else '无品牌数据',round(usd_local(c,r['gtil'])) if 'gtil' in r else '',r.get('gtilshare',''),('第%d名'%r['gtilrank']) if 'gtilrank' in r else ''])
+        X.append([l,INV[c],round(r['mu']),r['uyoy'],round(r['tu']),r['us'],r['us_lo'],r['us_hi'],(rktxt(r['urank']) if r['urank'] else '无品牌数据'),round(r['util']) if 'util' in r else '',r.get('utilshare',''),('第%d名'%r['utilrank']) if 'utilrank' in r else '',round(r['mg_usd']),r['gyoy'],round(r['tg_usd']),r['gs'],r['gs_lo'],r['gs_hi'],(rktxt(r['grank']) if r['grank'] else '无品牌数据'),round(usd_local(c,r['gtil'])) if 'gtil' in r else '',r.get('gtilshare',''),('第%d名'%r['gtilrank']) if 'gtilrank' in r else ''])
 for l in LINES:
     t=tot_line[l];X.append([l,'可比国家合计',round(t['mu']),'',round(t['tu']),t['us'],'','','','','','',round(t['mg']),'',round(t['tg']),t['gs'],'','','','','',''])
-B=[['国家','品牌','口径','2026销量(全年估)','2026销售额(USD,全年估)']]
-for c in ('US','UK','DE','IT','FR','ES'):
-    for b in sorted(BR[c].values(),key=lambda b:-(b['units'] or 0)):
-        B.append([INV[c],b['name'],b['usrc'] or '仅GMS',round(b['units']) if b['units'] is not None else '',round(usd_local(c,b['gms'])) if b['gms'] is not None else ''])
+B=[['品线','国家','品牌','口径','2026销量(全年估)','2026销售额(USD,全年估)']]
+for l,cs in LINES.items():
+    for c in cs:
+        for bb in sorted(BRL[(l,c)].values(),key=lambda x:-(x['units'] or 0)):
+            B.append([l,INV[c],bb['name'],bb['usrc'] or '仅GMS',round(bb['units']) if bb['units'] is not None else '',round(usd_local(c,bb['gms'])) if bb['gms'] is not None else ''])
 P=[['国家','2025大盘销量','设定份额','设定销量','第三版目标销量','目标vs设定','目标÷2025大盘']]
 for c,sh in PLAN.items():
     base=MK[('喷枪',c)]['u25'];pu=base*sh;tu=res[('喷枪',c)]['tu'];P.append([INV[c],round(base),sh,round(pu),round(tu),tu/pu-1,tu/base])
 N=[['说明']]+[[re.sub(r'<[^>]+>','',x.strip())] for x in __import__('re').split(r'<br>',page.split('口径说明与数据问题</h2><div class="note">')[1].split('</div>')[0]) if x.strip()]
-sheets=[('市占汇总',sheet(X,[8,12]+[16]*20,pcts=(3,5,6,7,10,13,15,16,17,20))),('品牌年化估算',sheet(B,[10,16,18,18,22])),('表内设定对照',sheet(P,[10,14,10,14,16,12,14],pcts=(2,5,6))),('口径说明',sheet(N,[150]))]
+sheets=[('市占汇总',sheet(X,[8,12]+[16]*20,pcts=(3,5,6,7,10,13,15,16,17,20))),('品牌年化估算',sheet(B,[8,10,16,18,18,22])),('表内设定对照',sheet(P,[10,14,10,14,16,12,14],pcts=(2,5,6))),('口径说明',sheet(N,[150]))]
 def write_xlsx(path):
     with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
         n=len(sheets)
